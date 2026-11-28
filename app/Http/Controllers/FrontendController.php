@@ -1,0 +1,111 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Controllers;
+
+use App\Enums\MemberStatus;
+use App\Http\Requests\StoreMemberRequest;
+use App\Models\Branch;
+use App\Models\CmsContent;
+use App\Models\LoanProduct;
+use App\Models\Member;
+use App\Models\MemberSaving;
+use App\Services\LoanCalculationService;
+use App\Services\MemberService;
+use Exception;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+class FrontendController extends Controller
+{
+    public function __construct(
+        protected MemberService $memberService,
+        protected LoanCalculationService $loanCalculationService
+    ) {}
+
+    public function index(): View
+    {
+        // Real-time statistics from DB
+        $totalMembers = Member::where('status', MemberStatus::ACTIVE->value)->count();
+        $totalBranches = Branch::where('is_active', true)->count();
+        $totalSavings = MemberSaving::where('status', 'active')->sum('balance');
+
+        $hero = CmsContent::where('section', 'hero')->where('is_published', true)->first();
+        $about = CmsContent::where('section', 'about')->where('is_published', true)->first();
+        $visionMission = CmsContent::where('section', 'vision_mission')->where('is_published', true)->first();
+        $news = CmsContent::where('section', 'news')->where('is_published', true)->latest()->take(3)->get();
+
+        $loanProducts = LoanProduct::all();
+        $branches = Branch::where('is_active', true)->get();
+
+        return view('frontend.index', compact(
+            'totalMembers',
+            'totalBranches',
+            'totalSavings',
+            'hero',
+            'about',
+            'visionMission',
+            'news',
+            'loanProducts',
+            'branches'
+        ));
+    }
+
+    public function simulateLoan(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'principal' => 'required|numeric|min:1',
+            'rate' => 'required|numeric|min:0',
+            'tenor' => 'required|integer|min:1|max:120',
+            'method' => 'required|in:flat,effective,annuity',
+            'admin_percent' => 'nullable|numeric|min:0',
+        ]);
+
+        $result = $this->loanCalculationService->calculateSchedule(
+            principal: (float) $validated['principal'],
+            monthlyRatePercent: (float) $validated['rate'],
+            tenorMonths: (int) $validated['tenor'],
+            method: $validated['method'],
+            adminFeePercent: (float) ($validated['admin_percent'] ?? 0.0)
+        );
+
+        return response()->json($result);
+    }
+
+    public function registerMember(StoreMemberRequest $request): RedirectResponse
+    {
+        $data = $request->validated();
+        $photo = $request->file('photo');
+        $idDoc = $request->file('id_document');
+
+        $data['status'] = MemberStatus::PENDING->value;
+
+        try {
+            $member = $this->memberService->registerMember($data, $photo, $idDoc);
+
+            return redirect()->route('home', ['#register'])
+                ->with('success', "Obrigado! Rejistrasaun membru '{$member->full_name}' submete ona ho CIF Provisóriu: {$member->cif_number}. Ekipa kooperativa sei halo verifikasaun no ativa ita-boot nia konta.");
+        } catch (Exception $e) {
+            return redirect()->route('home', ['#register'])
+                ->withInput()
+                ->with('error', $e->getMessage());
+        }
+    }
+
+    public function verifyMember(string $token): View
+    {
+        $member = Member::withoutGlobalScopes()
+            ->with(['branch', 'savings.savingType'])
+            ->where('qr_token', $token)
+            ->first();
+
+        if (!$member) {
+            abort(404, 'Kartaun membru la válidu ka la eziste iha sistema.');
+        }
+
+        return view('frontend.verify_member', compact('member'));
+    }
+}
