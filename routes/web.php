@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Http\Controllers\Admin\AccountingController;
 use App\Http\Controllers\Admin\AssetRentalController;
 use App\Http\Controllers\Admin\BranchController;
+use App\Http\Controllers\Admin\CmsContentController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\LoanController;
 use App\Http\Controllers\Admin\MemberController;
@@ -149,6 +150,10 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     // System Settings & Localization
     Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
     Route::post('/settings', [SettingController::class, 'update'])->name('settings.update');
+
+    // Website Frontpage CMS
+    Route::resource('cms', CmsContentController::class)->names('cms');
+    Route::post('/cms/{id}/toggle', [CmsContentController::class, 'togglePublish'])->name('cms.toggle');
 
     // Administrative Regions CRUD
     Route::get('/regions', [RegionController::class, 'index'])->name('regions.index');

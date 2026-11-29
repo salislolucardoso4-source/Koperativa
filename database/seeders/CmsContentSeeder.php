@@ -41,6 +41,15 @@ class CmsContentSeeder extends Seeder
                 'is_published' => true,
             ],
             [
+                'section' => 'branches',
+                'title' => 'Sukursál Sira & Mapa Interativu',
+                'slug' => 'sukursal-mapa-interativu',
+                'excerpt' => 'Vizita ami-nia Sede Prinsipál iha Dili ka sukursál sira iha Baucau no Ermera ho kontaktu WhatsApp direta.',
+                'body' => 'KSP Timor-Leste iha rede sukursál ne\'ebé ativu iha Munisípiu sira ho fasilidade kompletu, atendimentu profisionál, no kordenada GPS interativu.',
+                'image_path' => null,
+                'is_published' => true,
+            ],
+            [
                 'section' => 'news',
                 'title' => 'KSP Lansa Fasilidade Kréditu Promosaun Kafé Ermera 2026',
                 'slug' => 'ksp-lansa-kreditu-kafe-ermera-2026',

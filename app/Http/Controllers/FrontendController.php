@@ -36,10 +36,24 @@ class FrontendController extends Controller
         $hero = CmsContent::where('section', 'hero')->where('is_published', true)->first();
         $about = CmsContent::where('section', 'about')->where('is_published', true)->first();
         $visionMission = CmsContent::where('section', 'vision_mission')->where('is_published', true)->first();
+        $branchesIntro = CmsContent::where('section', 'branches')->where('is_published', true)->first();
         $news = CmsContent::where('section', 'news')->where('is_published', true)->latest()->take(3)->get();
 
         $loanProducts = LoanProduct::all();
         $branches = Branch::where('is_active', true)->get();
+
+        $branchesData = $branches->map(function ($b) {
+            return [
+                'name' => $b->name,
+                'code' => $b->code,
+                'address' => $b->address,
+                'phone' => $b->phone,
+                'manager' => $b->manager_name ?? '-',
+                'lat' => (float) ($b->latitude ?? -8.5568600),
+                'lng' => (float) ($b->longitude ?? 125.5603100),
+                'isHead' => str_contains(strtolower($b->name), 'dili') || str_contains(strtolower($b->name), 'sede'),
+            ];
+        })->values();
 
         return view('frontend.index', compact(
             'totalMembers',
@@ -48,9 +62,11 @@ class FrontendController extends Controller
             'hero',
             'about',
             'visionMission',
+            'branchesIntro',
             'news',
             'loanProducts',
-            'branches'
+            'branches',
+            'branchesData'
         ));
     }
 

@@ -398,6 +398,14 @@
                         </a>
                     </li>
 
+                    <!-- Konteúdu Website & Frontpage CMS -->
+                    <li class="nav-item">
+                        <a href="{{ route('admin.cms.index') }}" class="nav-link {{ request()->routeIs('admin.cms.*') ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-newspaper"></i>
+                            <p>Konteúdu Frontpage</p>
+                        </a>
+                    </li>
+
                     <!-- Administrative Regions (Munisípiu, Postu, Suku, Aldeia) -->
                     <li class="nav-item">
                         <a href="{{ route('admin.regions.index') }}" class="nav-link {{ request()->routeIs('admin.regions.*') ? 'active' : '' }}">

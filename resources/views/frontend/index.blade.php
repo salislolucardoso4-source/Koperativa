@@ -4,7 +4,7 @@
 
 @section('content')
 <!-- Hero Section & Real-Time Stats -->
-<section class="hero-section" id="hero">
+<section class="hero-section" id="hero" @if(!empty($hero->image_path)) style="background: linear-gradient(rgba(6, 78, 59, 0.88), rgba(4, 120, 87, 0.88)), url('{{ asset('storage/' . $hero->image_path) }}') center/cover no-repeat;" @endif>
     <div class="container">
         <div class="row align-items-center g-5">
             <div class="col-lg-7">
@@ -419,8 +419,8 @@
     <div class="container py-4">
         <div class="text-center mb-5">
             <span class="badge bg-emerald-light text-emerald px-3 py-2 rounded-pill fw-bold mb-2">Rede Servisu</span>
-            <h2 class="fw-bold section-title">Sukursál Sira & Mapa Interativu</h2>
-            <p class="text-muted">Vizita ami-nia Sede Prinsipál iha Dili ka sukursál sira iha Baucau no Ermera ho kontaktu WhatsApp direta.</p>
+            <h2 class="fw-bold section-title">{{ $branchesIntro->title ?? 'Sukursál Sira & Mapa Interativu' }}</h2>
+            <p class="text-muted">{{ $branchesIntro->excerpt ?? 'Vizita ami-nia Sede Prinsipál iha Dili ka sukursál sira iha Baucau no Ermera ho kontaktu WhatsApp direta.' }}</p>
         </div>
 
         <div class="row g-4 mb-4">
@@ -471,9 +471,15 @@
             @forelse($news as $art)
                 <div class="col-md-6 col-lg-4">
                     <div class="card border-0 shadow-sm rounded-4 h-100 bg-white overflow-hidden">
-                        <div class="bg-emerald p-4 text-white text-center">
-                            <i class="fa-solid fa-newspaper fa-3x opacity-75"></i>
-                        </div>
+                        @if($art->image_path)
+                            <div style="height: 180px; overflow: hidden;">
+                                <img src="{{ asset('storage/' . $art->image_path) }}" alt="{{ $art->title }}" class="w-100 h-100" style="object-fit: cover;">
+                            </div>
+                        @else
+                            <div class="bg-emerald p-4 text-white text-center">
+                                <i class="fa-solid fa-newspaper fa-3x opacity-75"></i>
+                            </div>
+                        @endif
                         <div class="card-body p-4 d-flex flex-column">
                             <small class="text-muted mb-2"><i class="fa-solid fa-calendar-day me-1"></i> {{ $art->created_at->format('d M Y') }}</small>
                             <h5 class="fw-bold text-dark mb-2">{{ $art->title }}</h5>
@@ -754,38 +760,7 @@ function initLeafletMap() {
         attribution: '&copy; OpenStreetMap contributors | KSP Timor-Leste'
     }).addTo(map);
 
-    const branchesData = [
-        {
-            name: "Sede Prinsipál Dili",
-            code: "DIL-01",
-            address: "Av. Nicolau Lobato, Comoro, Dili",
-            phone: "+670 77234567",
-            manager: "Mario da Costa Gusmão",
-            lat: -8.5568600,
-            lng: 125.5603100,
-            isHead: true
-        },
-        {
-            name: "Sukursál Baucau",
-            code: "BAU-01",
-            address: "Rúa Vila Nova, Baucau Kota",
-            phone: "+670 77345678",
-            manager: "Maria de Fátima dos Santos",
-            lat: -8.4632000,
-            lng: 126.4526000,
-            isHead: false
-        },
-        {
-            name: "Sukursál Ermera",
-            code: "ERM-01",
-            address: "Gleno Vila, Ermera",
-            phone: "+670 77456789",
-            manager: "Antonio Pereira Soares",
-            lat: -8.7231000,
-            lng: 125.4332000,
-            isHead: false
-        }
-    ];
+    const branchesData = @json($branchesData);
 
     branchesData.forEach(b => {
         const cleanPhone = b.phone.replace(/[^0-9]/g, '');
