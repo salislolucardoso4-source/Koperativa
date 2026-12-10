@@ -30,7 +30,7 @@ class MemberRepository implements MemberRepositoryInterface
 
     public function getAllPaginated(int $perPage = 15, array $filters = []): LengthAwarePaginator
     {
-        $query = Member::with(['branch', 'savings']);
+        $query = Member::with(['branch', 'user', 'savings']);
 
         if (!empty($filters['search'])) {
             $search = $filters['search'];
@@ -38,7 +38,8 @@ class MemberRepository implements MemberRepositoryInterface
                 $q->where('full_name', 'like', "%{$search}%")
                   ->orWhere('cif_number', 'like', "%{$search}%")
                   ->orWhere('id_card_number', 'like', "%{$search}%")
-                  ->orWhere('phone', 'like', "%{$search}%");
+                  ->orWhere('phone', 'like', "%{$search}%")
+                  ->orWhereHas('user', fn ($uq) => $uq->where('email', 'like', "%{$search}%"));
             });
         }
 

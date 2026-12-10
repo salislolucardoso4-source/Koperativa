@@ -6,7 +6,7 @@
 <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
     <div>
         <h3 class="fw-bold text-dark mb-1">Alokasaun & Dividendo SHU</h3>
-        <p class="text-muted mb-0">Informasaun Sobra de Resultados (SHU) bazeia ba partisipasaun modal no utilizasaun kréditu.</p>
+        <p class="text-muted mb-0">Informasaun Sobra  Resultados (SHU) bazeia ba partisipasaun modal no utilizasaun kréditu.</p>
     </div>
 </div>
 
@@ -43,7 +43,7 @@
 
 <div class="card border-0 shadow-sm rounded-4 bg-white">
     <div class="card-header bg-white border-0 pt-4 px-4 pb-0">
-        <h5 class="fw-bold text-dark mb-0">Istóriku Pembagian SHU Kada Tinan Fiskál</h5>
+        <h5 class="fw-bold text-dark mb-0">Istóriku Fahe SHU Kada Tinan Fiskál</h5>
     </div>
     <div class="card-body p-0 mt-3">
         <div class="table-responsive">
@@ -53,7 +53,7 @@
                         <th class="ps-4">Tinan Fiskál</th>
                         <th class="text-end">Saldu Poupança</th>
                         <th class="text-end">SHU Jasa Modal</th>
-                        <th class="text-end">Funan Selu</th>
+                        <th class="text-end"> Selu Funan</th>
                         <th class="text-end">SHU Jasa Usaha</th>
                         <th class="text-end">Totál SHU ($)</th>
                         <th class="text-center pe-4">Status</th>
@@ -74,7 +74,7 @@
                             <td class="text-center pe-4">
                                 @if($alloc->is_paid)
                                     <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-2">
-                                        <i class="fa-solid fa-check-circle me-1"></i> Pagadu
+                                        <i class="fa-solid fa-check-circle me-1"></i> Pagamentu
                                     </span>
                                 @else
                                     <span class="badge bg-warning-subtle text-warning border border-warning-subtle rounded-pill px-3 py-2">

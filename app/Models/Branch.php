@@ -15,6 +15,7 @@ class Branch extends Model
     protected $fillable = [
         'code',
         'name',
+        'group_name',
         'municipality',
         'administrative_post',
         'suco',

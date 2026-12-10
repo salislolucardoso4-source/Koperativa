@@ -17,16 +17,31 @@
             <i class="fas fa-edit mr-1 text-warning"></i> Hadia Dadus Membru: {{ $member->full_name }} ({{ $member->cif_number }})
         </h3>
     </div>
-    <form action="{{ route('admin.members.update', $member->id) }}" method="POST">
+    <form action="{{ route('admin.members.update', $member->id) }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
         <div class="card-body">
             <div class="row">
-                <div class="col-md-6 mb-3">
+                <div class="col-md-4 mb-3">
                     <label class="form-label font-weight-bold">Naran Kompletu <span class="text-danger">*</span></label>
                     <input type="text" name="full_name" class="form-control" value="{{ old('full_name', $member->full_name) }}" required>
                 </div>
-                <div class="col-md-6 mb-3">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label font-weight-bold">Naran Grupu</label>
+                    <select name="group_name" class="form-control">
+                        <option value="">-- Hili Naran Grupu --</option>
+                        @php $selectedMemberGroup = old('group_name', $member->group_name); @endphp
+                        @foreach($groups as $grp)
+                            <option value="{{ $grp->name }}" {{ $selectedMemberGroup === $grp->name ? 'selected' : '' }}>
+                                {{ $grp->name }} ({{ $grp->code }})
+                            </option>
+                        @endforeach
+                        @if($selectedMemberGroup && !$groups->contains('name', $selectedMemberGroup))
+                            <option value="{{ $selectedMemberGroup }}" selected>{{ $selectedMemberGroup }}</option>
+                        @endif
+                    </select>
+                </div>
+                <div class="col-md-4 mb-3">
                     <label class="form-label font-weight-bold">Status Membru <span class="text-danger">*</span></label>
                     <select name="status" class="form-control" required>
                         @foreach(\App\Enums\MemberStatus::cases() as $st)
@@ -76,6 +91,18 @@
                     <label class="form-label font-weight-bold">Detallu Enderesu <span class="text-danger">*</span></label>
                     <textarea name="address_detail" class="form-control" rows="2" required>{{ old('address_detail', $member->address_detail) }}</textarea>
                 </div>
+                <div class="col-md-12 mb-2">
+                    <label class="form-label font-weight-bold">Foto Membru (ba Perfil & Kartaun Membru)</label>
+                    <div class="d-flex align-items-center flex-wrap" style="gap: 12px;">
+                        @if($member->photo_path)
+                            <img src="{{ asset('storage/' . $member->photo_path) }}" alt="{{ $member->full_name }}" class="rounded border" style="width: 64px; height: 76px; object-fit: cover;">
+                        @endif
+                        <div>
+                            <input type="file" name="photo" class="form-control-file border p-1 rounded" accept="image/*">
+                            <small class="text-muted d-block">Formatu: JPG, PNG. Mázimu 2MB. Husik mamuk se la hakarak troka foto.</small>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
         <div class="card-footer bg-light text-right">
@@ -91,6 +118,7 @@
 @push('scripts')
 <script>
 document.addEventListener("DOMContentLoaded", function() {
+    const baseUrl = "{{ url('/') }}";
     const muniSelect = document.getElementById('sel-municipality');
     const postSelect = document.getElementById('sel-post');
     const sucoSelect = document.getElementById('sel-suco');
@@ -102,7 +130,7 @@ document.addEventListener("DOMContentLoaded", function() {
     const curAldeia = "{{ old('aldeia', $member->aldeia) }}";
 
     // 1. Fetch Municipalities
-    fetch('/api/regions/municipalities')
+    fetch(`${baseUrl}/api/regions/municipalities`)
         .then(response => response.json())
         .then(data => {
             muniSelect.innerHTML = '<option value="">-- Hili Munisípiu --</option>';
@@ -133,7 +161,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
         if (!munId) return;
 
-        fetch(`/api/regions/posts/${munId}`)
+        fetch(`${baseUrl}/api/regions/posts/${munId}`)
             .then(res => res.json())
             .then(data => {
                 data.forEach(p => {
@@ -163,7 +191,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
         if (!postId) return;
 
-        fetch(`/api/regions/sucos/${postId}`)
+        fetch(`${baseUrl}/api/regions/sucos/${postId}`)
             .then(res => res.json())
             .then(data => {
                 data.forEach(s => {
@@ -192,7 +220,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
         if (!sucoId) return;
 
-        fetch(`/api/regions/aldeias/${sucoId}`)
+        fetch(`${baseUrl}/api/regions/aldeias/${sucoId}`)
             .then(res => res.json())
             .then(data => {
                 let matched = false;

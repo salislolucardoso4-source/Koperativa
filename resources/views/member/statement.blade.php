@@ -42,7 +42,7 @@
                         <th>Tipu</th>
                         <th>Deskrisaun / Referénsia</th>
                         <th class="text-end">Montante</th>
-                        <th class="text-end pe-4">Saldu Hafoin</th>
+                        <th class="text-end pe-4">Saldu Ikus</th>
                     </tr>
                 </thead>
                 <tbody>

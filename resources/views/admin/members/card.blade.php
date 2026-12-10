@@ -200,18 +200,48 @@
 </head>
 <body>
 
-<div class="no-print-bar">
+<div class="no-print-bar" style="display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 10px;">
     <button class="btn" onclick="window.print()">
-        <i class="fas fa-print mr-1"></i> Imprime Kartaun
+        <i class="fas fa-print"></i> Imprime Kartaun
     </button>
-    <button class="btn btn-secondary" onclick="window.close()">Taka</button>
+    <form action="{{ route('admin.members.update_photo', $member->id) }}" method="POST" enctype="multipart/form-data" id="card-photo-form" style="margin: 0; display: inline-block;">
+        @csrf
+        <input type="file" name="photo" id="card-photo-input" accept="image/*" style="display: none;" onchange="if (this.files.length) document.getElementById('card-photo-form').submit();">
+        <button type="button" class="btn" style="background-color: #0284c7;" onclick="document.getElementById('card-photo-input').click();">
+            <i class="fas fa-camera"></i> {{ $member->photo_path ? 'Troka Foto' : 'Aumenta Foto' }}
+        </button>
+    </form>
+    <button type="button" class="btn btn-secondary" style="margin-left: 0;" onclick="closeCardPage('{{ route('admin.members.show', $member->id) }}')">Taka</button>
 </div>
+@if(session('success'))
+    <div class="no-print-bar" style="background: #dcfce7; color: #166534; border: 1px solid #86efac; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: bold; margin-top: -12px;">
+        <i class="fas fa-check-circle"></i> {{ session('success') }}
+    </div>
+@endif
+@if($errors->any())
+    <div class="no-print-bar" style="background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: bold; margin-top: -12px;">
+        <i class="fas fa-exclamation-circle"></i> {{ $errors->first() }}
+    </div>
+@endif
+<script>
+function closeCardPage(fallbackUrl) {
+    if (window.opener && !window.opener.closed) {
+        window.close();
+    } else {
+        window.location.href = fallbackUrl;
+    }
+}
+</script>
 
 <!-- Digital Member Card -->
 <div class="card-container">
     <div class="header">
         <div class="header-left">
-            <i class="fas fa-hand-holding-usd logo-icon"></i>
+            @if(app_logo_url())
+                <img src="{{ app_logo_url() }}" alt="Logo" style="width: 34px; height: 34px; object-fit: contain; background: #fff; border-radius: 50%; padding: 2px; margin-right: 10px;">
+            @else
+                <i class="fas fa-hand-holding-usd logo-icon"></i>
+            @endif
             <div>
                 <div class="title-main">KSP Timor-Leste</div>
                 <div class="subtitle">Kooperativa Poupança no Kréditu</div>

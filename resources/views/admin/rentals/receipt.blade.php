@@ -67,18 +67,26 @@
 </head>
 <body>
     <div class="no-print" style="margin-bottom: 20px; text-align: center;">
-        <button onclick="window.print()" style="background: #047857; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px;">
+        <button onclick="window.print()" style="background: #047857; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; margin-right: 8px;">
             🖨️ Imprime Kwitansi / Fatura
+        </button>
+        <button type="button" onclick="if (window.opener && !window.opener.closed) { window.close(); } else { window.location.href = '{{ route('admin.rentals.index') }}'; }" style="background: #fff; color: #333; padding: 10px 20px; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; font-size: 14px;">
+            Taka
         </button>
     </div>
 
     <div class="invoice-box">
         <div class="header">
-            <div>
-                <div class="title">KSP TIMOR-LESTE</div>
-                <div>Sukursál: {{ $rental->branch->name ?? 'Dili' }} ({{ $rental->branch->code ?? 'DLI' }})</div>
-                <div>Avenida Nicolau Lobato, Timor-Leste</div>
-                <div>Telp: {{ $rental->branch->phone ?? '+670 7723 4567' }}</div>
+            <div style="display: flex; align-items: center; gap: 14px;">
+                @if(app_logo_url())
+                    <img src="{{ app_logo_url() }}" alt="Logo KSP Timor-Leste" style="height: 60px; width: 60px; object-fit: contain;">
+                @endif
+                <div>
+                    <div class="title">KSP TIMOR-LESTE</div>
+                    <div>Sukursál: {{ $rental->branch->name ?? 'Dili' }} ({{ $rental->branch->code ?? 'DLI' }})</div>
+                    <div>Avenida Nicolau Lobato, Timor-Leste</div>
+                    <div>Telp: {{ $rental->branch->phone ?? '+670 7723 4567' }}</div>
+                </div>
             </div>
             <div style="text-align: right;">
                 <div style="font-size: 18px; font-weight: bold; color: #333;">KWITANSI & FATURA ALUGUER</div>

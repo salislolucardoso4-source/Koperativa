@@ -1,6 +1,6 @@
 @extends('layouts.member')
 
-@section('title', 'Jadwál Prestasaun - ' . $loan->loan_number)
+@section('title', 'Orariu Prestasaun - ' . $loan->loan_number)
 
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
@@ -8,10 +8,10 @@
         <a href="{{ route('member.loans') }}" class="btn btn-sm btn-outline-secondary rounded-pill mb-2">
             <i class="fa-solid fa-arrow-left me-1"></i> Fila ba Lista Kréditu
         </a>
-        <h3 class="fw-bold text-dark mb-0">Jadwál Prestasaun Kréditu</h3>
+        <h3 class="fw-bold text-dark mb-0">Orariu Prestasaun Kréditu</h3>
     </div>
     <button class="btn btn-emerald rounded-pill px-4 shadow-sm" onclick="window.print()">
-        <i class="fa-solid fa-print me-1"></i> Imprime Jadwál
+        <i class="fa-solid fa-print me-1"></i> Imprime Orariu
     </button>
 </div>
 
@@ -77,7 +77,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" class="text-center py-4 text-muted">Jadwál prestasaun seidauk disponivel.</td>
+                            <td colspan="8" class="text-center py-4 text-muted">Orariu prestasaun seidauk disponivel.</td>
                         </tr>
                     @endforelse
                 </tbody>

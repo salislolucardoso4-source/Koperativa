@@ -36,6 +36,7 @@ class FrontendController extends Controller
         $hero = CmsContent::where('section', 'hero')->where('is_published', true)->first();
         $about = CmsContent::where('section', 'about')->where('is_published', true)->first();
         $visionMission = CmsContent::where('section', 'vision_mission')->where('is_published', true)->first();
+        $simulatorContent = CmsContent::where('section', 'simulator')->where('is_published', true)->first();
         $branchesIntro = CmsContent::where('section', 'branches')->where('is_published', true)->first();
         $news = CmsContent::where('section', 'news')->where('is_published', true)->latest()->take(3)->get();
 
@@ -62,6 +63,7 @@ class FrontendController extends Controller
             'hero',
             'about',
             'visionMission',
+            'simulatorContent',
             'branchesIntro',
             'news',
             'loanProducts',

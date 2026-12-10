@@ -7,6 +7,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class ProfileController extends Controller
@@ -17,7 +18,7 @@ class ProfileController extends Controller
     public function edit(Request $request): View
     {
         return view('profile.edit', [
-            'user' => $request->user(),
+            'user' => $request->user()->load(['member', 'branch']),
         ]);
     }
 
@@ -26,13 +27,38 @@ class ProfileController extends Controller
      */
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
-        $request->user()->fill($request->validated());
+        $user = $request->user();
+        $validated = $request->validated();
+        unset($validated['photo']);
 
-        if ($request->user()->isDirty('email')) {
-            $request->user()->email_verified_at = null;
+        $user->fill($validated);
+
+        if ($user->isDirty('email')) {
+            $user->email_verified_at = null;
         }
 
-        $request->user()->save();
+        if ($request->hasFile('photo')) {
+            $oldPath = $user->photo_path;
+            $folder = $user->member ? 'members/photos' : 'users/photos';
+            $newPath = $request->file('photo')->store($folder, 'public');
+
+            if ($oldPath && Storage::disk('public')->exists($oldPath)) {
+                Storage::disk('public')->delete($oldPath);
+            }
+
+            $user->photo_path = $newPath;
+
+            // Keep linked member profile & ID card photo synced
+            if ($user->member) {
+                $oldMemberPhoto = $user->member->photo_path;
+                if ($oldMemberPhoto && $oldMemberPhoto !== $oldPath && Storage::disk('public')->exists($oldMemberPhoto)) {
+                    Storage::disk('public')->delete($oldMemberPhoto);
+                }
+                $user->member->update(['photo_path' => $newPath]);
+            }
+        }
+
+        $user->save();
 
         return Redirect::route('profile.edit')->with('status', 'profile-updated');
     }

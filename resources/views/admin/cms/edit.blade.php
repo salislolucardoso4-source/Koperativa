@@ -30,6 +30,7 @@
                                 <option value="hero" {{ old('section', $content->section) === 'hero' ? 'selected' : '' }}>Hero / Banner Prinsipál</option>
                                 <option value="about" {{ old('section', $content->section) === 'about' ? 'selected' : '' }}>Kona-ba Ami (About Us)</option>
                                 <option value="vision_mission" {{ old('section', $content->section) === 'vision_mission' ? 'selected' : '' }}>Vizaun & Misaun</option>
+                                <option value="simulator" {{ old('section', $content->section) === 'simulator' ? 'selected' : '' }}>Kalkuladór Interativu (Simulador Kréditu)</option>
                                 <option value="branches" {{ old('section', $content->section) === 'branches' ? 'selected' : '' }}>Seksaun Sukursál & Mapa</option>
                                 <option value="news" {{ old('section', $content->section) === 'news' ? 'selected' : '' }}>Notísia & Edukasaun</option>
                             </select>
@@ -68,7 +69,7 @@
                         <!-- Kontéudu Kompletu (Body) -->
                         <div class="col-md-12 mb-3">
                             <label class="font-weight-bold">Konteúdu Kompletu (Deskrisaun / Body) <span class="text-danger">*</span></label>
-                            <textarea name="body" class="form-control" rows="6" required>{{ old('body', $content->body) }}</textarea>
+                            <textarea name="body" id="cms-body-editor" class="form-control" rows="6">{{ old('body', $content->body) }}</textarea>
                         </div>
 
                         <!-- Imájen Upload & Current Preview -->
@@ -105,9 +106,27 @@
 </div>
 @endsection
 
+@push('styles')
+<style>
+    .ck-editor__editable_inline {
+        min-height: 260px;
+    }
+</style>
+@endpush
+
 @push('scripts')
+<script src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
+    if (typeof ClassicEditor !== 'undefined' && document.getElementById('cms-body-editor')) {
+        ClassicEditor.create(document.getElementById('cms-body-editor'), {
+            toolbar: [
+                'heading', '|',
+                'bold', 'italic', 'link', 'bulletedList', 'numberedList', 'blockQuote', '|',
+                'insertTable', 'undo', 'redo'
+            ]
+        }).catch(error => console.error('CKEditor init error:', error));
+    }
     const fileInput = document.getElementById('file-image');
     const previewContainer = document.getElementById('preview-container');
     const imgPreview = document.getElementById('img-preview');

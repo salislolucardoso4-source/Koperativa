@@ -20,6 +20,7 @@ class Member extends Model
 
     protected $fillable = [
         'branch_id',
+        'group_name',
         'user_id',
         'cif_number',
         'full_name',

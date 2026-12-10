@@ -27,9 +27,20 @@
                             <label class="font-weight-bold">Kódigu Sukursál <span class="text-danger">*</span></label>
                             <input type="text" name="code" class="form-control" value="{{ old('code') }}" placeholder="Ex: LIQ-01" required>
                         </div>
-                        <div class="col-md-8 mb-3">
+                        <div class="col-md-4 mb-3">
                             <label class="font-weight-bold">Naran Sukursál <span class="text-danger">*</span></label>
                             <input type="text" name="name" class="form-control" value="{{ old('name') }}" placeholder="Ex: Sukursál Liquiçá" required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="font-weight-bold">Naran Grupu</label>
+                            <select name="group_name" class="form-control">
+                                <option value="">-- Hili Naran Grupu --</option>
+                                @foreach($groups as $grp)
+                                    <option value="{{ $grp->name }}" {{ old('group_name') === $grp->name ? 'selected' : '' }}>
+                                        {{ $grp->name }} ({{ $grp->code }})
+                                    </option>
+                                @endforeach
+                            </select>
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="font-weight-bold">Telefone (+670) <span class="text-danger">*</span></label>

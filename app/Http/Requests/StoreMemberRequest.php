@@ -17,6 +17,7 @@ class StoreMemberRequest extends FormRequest
     {
         return [
             'branch_id' => 'required|exists:branches,id',
+            'group_name' => 'nullable|string|max:150',
             'full_name' => 'required|string|max:255',
             'id_card_type' => 'required|in:BI,Kartaun Eleitorál,Pasaporte',
             'id_card_number' => 'required|string|max:50|unique:members,id_card_number',

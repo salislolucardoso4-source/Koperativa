@@ -59,8 +59,9 @@ class SavingController extends Controller
         $selectedSavingId = $request->input('saving_id');
         $selectedSaving = $selectedSavingId ? MemberSaving::with(['member', 'savingType'])->find($selectedSavingId) : null;
         $savings = MemberSaving::with(['member', 'savingType'])->where('status', 'active')->get();
+        $savingTypes = SavingType::orderBy('id')->get();
 
-        return view('admin.savings.deposit', compact('savings', 'selectedSaving'));
+        return view('admin.savings.deposit', compact('savings', 'selectedSaving', 'savingTypes'));
     }
 
     public function storeDeposit(StoreSavingTransactionRequest $request): RedirectResponse

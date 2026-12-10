@@ -30,6 +30,7 @@
                                 <option value="hero" {{ old('section') === 'hero' ? 'selected' : '' }}>Hero / Banner Prinsipál</option>
                                 <option value="about" {{ old('section') === 'about' ? 'selected' : '' }}>Kona-ba Ami (About Us)</option>
                                 <option value="vision_mission" {{ old('section') === 'vision_mission' ? 'selected' : '' }}>Vizaun & Misaun</option>
+                                <option value="simulator" {{ old('section') === 'simulator' ? 'selected' : '' }}>Kalkuladór Interativu (Simulador Kréditu)</option>
                                 <option value="branches" {{ old('section') === 'branches' ? 'selected' : '' }}>Seksaun Sukursál & Mapa</option>
                                 <option value="news" {{ old('section') === 'news' ? 'selected' : '' }}>Notísia & Edukasaun</option>
                             </select>
@@ -69,7 +70,7 @@
                         <!-- Kontéudu Kompletu (Body) -->
                         <div class="col-md-12 mb-3">
                             <label class="font-weight-bold">Konteúdu Kompletu (Deskrisaun / Body) <span class="text-danger">*</span></label>
-                            <textarea name="body" class="form-control" rows="6" placeholder="Hakerek konteúdu loloos iha ne'e..." required>{{ old('body') }}</textarea>
+                            <textarea name="body" id="cms-body-editor" class="form-control" rows="6" placeholder="Hakerek konteúdu loloos iha ne'e...">{{ old('body') }}</textarea>
                         </div>
 
                         <!-- Imájen Upload -->
@@ -98,9 +99,27 @@
 </div>
 @endsection
 
+@push('styles')
+<style>
+    .ck-editor__editable_inline {
+        min-height: 260px;
+    }
+</style>
+@endpush
+
 @push('scripts')
+<script src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
+    if (typeof ClassicEditor !== 'undefined' && document.getElementById('cms-body-editor')) {
+        ClassicEditor.create(document.getElementById('cms-body-editor'), {
+            toolbar: [
+                'heading', '|',
+                'bold', 'italic', 'link', 'bulletedList', 'numberedList', 'blockQuote', '|',
+                'insertTable', 'undo', 'redo'
+            ]
+        }).catch(error => console.error('CKEditor init error:', error));
+    }
     const titleInput = document.getElementById('txt-title');
     const slugInput = document.getElementById('txt-slug');
     const fileInput = document.getElementById('file-image');

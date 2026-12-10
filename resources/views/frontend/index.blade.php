@@ -4,26 +4,33 @@
 
 @section('content')
 <!-- Hero Section & Real-Time Stats -->
-<section class="hero-section" id="hero" @if(!empty($hero->image_path)) style="background: linear-gradient(rgba(6, 78, 59, 0.88), rgba(4, 120, 87, 0.88)), url('{{ asset('storage/' . $hero->image_path) }}') center/cover no-repeat;" @endif>
-    <div class="container">
+<section class="hero-section" id="hero" @if(!empty($hero->image_path)) style="background: linear-gradient(135deg, rgba(2, 44, 34, 0.9), rgba(4, 120, 87, 0.85)), url('{{ asset('storage/' . $hero->image_path) }}') center/cover no-repeat;" @endif>
+    <div id="hero-particles"></div>
+    <div class="container hero-content">
         <div class="row align-items-center g-5">
             <div class="col-lg-7">
-                <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold mb-3 shadow-sm">
-                    <i class="fa-solid fa-star me-1"></i> Kooperativa Multi-Sukursál Líder iha Timor-Leste
-                </span>
-                <h1 class="display-4 fw-extrabold mb-3">
+                <div class="hero-badge mb-3">
+                    <i class="fa-solid fa-star text-warning"></i>
+                    <span>Kooperativa Multi-Sukursál Líder iha Timor-Leste</span>
+                </div>
+                <h1 class="hero-title mb-3">
                     {{ $hero->title ?? 'Kooperativa Poupança no Kréditu Multi-Sukursál Timor-Leste' }}
                 </h1>
-                <p class="lead text-white-50 mb-4">
+                <p class="lead mb-4" style="color: rgba(236, 253, 245, 0.88); font-size: 1.08rem;">
                     {{ $hero->excerpt ?? 'Hamutuk Harii Futuru Ekonómiku Família no Negósiu ho Fiar, Transparénsia, no Moeda Dólar Amerikanu ($ USD).' }}
                 </p>
-                <div class="d-flex flex-wrap gap-3">
-                    <a href="#simulator" class="btn btn-warning btn-lg rounded-pill fw-bold text-dark px-4 shadow">
-                        <i class="fa-solid fa-calculator me-1"></i> Simulador Kréditu
+                <div class="d-flex flex-wrap gap-3 mb-4">
+                    <a href="#simulator" class="btn btn-gold btn-lg rounded-pill px-4 shadow">
+                        <i class="fa-solid fa-calculator me-2"></i> Simulador Kréditu
                     </a>
-                    <a href="#register" class="btn btn-outline-light btn-lg rounded-pill px-4">
-                        <i class="fa-solid fa-user-plus me-1"></i> Rejistu Sai Membru
+                    <a href="#register" class="btn btn-outline-light btn-lg rounded-pill px-4 fw-bold" style="border-width: 1.5px;">
+                        <i class="fa-solid fa-user-plus me-2"></i> Rejistu Sai Membru
                     </a>
+                </div>
+                <div class="d-flex flex-wrap gap-4 pt-2">
+                    <span class="hero-trust-pill"><i class="fa-solid fa-shield-check text-warning"></i> Transparante & Seguru</span>
+                    <span class="hero-trust-pill"><i class="fa-solid fa-dollar-sign text-warning"></i> 100% Moeda USD</span>
+                    <span class="hero-trust-pill"><i class="fa-solid fa-map-location-dot text-warning"></i> Kobre 14 Munisípiu</span>
                 </div>
             </div>
 
@@ -32,42 +39,42 @@
                 <div class="d-flex flex-column gap-3">
                     <!-- Stat 1: Total Active Members -->
                     <div class="stat-card">
-                        <div class="d-flex align-items-center">
-                            <div class="p-3 bg-success rounded-circle me-3">
-                                <i class="fa-solid fa-users fa-2x text-white"></i>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="stat-icon-circle" style="background: linear-gradient(135deg, #34d399, #059669);">
+                                <i class="fa-solid fa-users fa-xl text-white"></i>
                             </div>
                             <div>
-                                <span class="text-white-50 small fw-bold text-uppercase">Membru Ativu Rejistadu</span>
-                                <h2 class="fw-bold mb-0 text-white">{{ number_format($totalMembers) }}+</h2>
-                                <small class="text-warning"><i class="fa-solid fa-circle-check"></i> Dadus real-time husi base de dadus</small>
+                                <span class="small fw-bold text-uppercase" style="color: rgba(236, 253, 245, 0.78); letter-spacing: 0.05em;">Membru Ativu Rejistadu</span>
+                                <h2 class="fw-extrabold mb-0 text-white tabular-nums" style="font-weight: 800;">{{ number_format($totalMembers) }}+</h2>
+                                <small style="color: #fef08a;"><i class="fa-solid fa-circle-check me-1"></i> Dadus real-time husi base de dadus</small>
                             </div>
                         </div>
                     </div>
 
                     <!-- Stat 2: Total Savings Portfolio -->
                     <div class="stat-card">
-                        <div class="d-flex align-items-center">
-                            <div class="p-3 bg-warning rounded-circle me-3 text-dark">
-                                <i class="fa-solid fa-piggy-bank fa-2x"></i>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="stat-icon-circle" style="background: linear-gradient(135deg, #fcd34d, #f59e0b);">
+                                <i class="fa-solid fa-piggy-bank fa-xl text-dark"></i>
                             </div>
                             <div>
-                                <span class="text-white-50 small fw-bold text-uppercase">Total Poupança Membru ($ USD)</span>
-                                <h2 class="fw-bold mb-0 text-white">${{ number_format((float)$totalSavings, 2) }}</h2>
-                                <small class="text-warning"><i class="fa-solid fa-vault"></i> Protejidu & jera funan atrativu</small>
+                                <span class="small fw-bold text-uppercase" style="color: rgba(236, 253, 245, 0.78); letter-spacing: 0.05em;">Total Poupança Membru ($ USD)</span>
+                                <h2 class="fw-extrabold mb-0 text-white tabular-nums" style="font-weight: 800;">${{ number_format((float)$totalSavings, 2) }}</h2>
+                                <small style="color: #fef08a;"><i class="fa-solid fa-vault me-1"></i> Protejidu & jera funan atrativu</small>
                             </div>
                         </div>
                     </div>
 
                     <!-- Stat 3: Operational Branches -->
                     <div class="stat-card">
-                        <div class="d-flex align-items-center">
-                            <div class="p-3 bg-info rounded-circle me-3 text-white">
-                                <i class="fa-solid fa-building-columns fa-2x"></i>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="stat-icon-circle" style="background: linear-gradient(135deg, #38bdf8, #0284c7);">
+                                <i class="fa-solid fa-building-columns fa-xl text-white"></i>
                             </div>
                             <div>
-                                <span class="text-white-50 small fw-bold text-uppercase">Sukursál Operasionál</span>
-                                <h2 class="fw-bold mb-0 text-white">{{ $totalBranches }} Sukursál</h2>
-                                <small class="text-warning"><i class="fa-solid fa-map-location-dot"></i> Sede Dili, Baucau & Ermera</small>
+                                <span class="small fw-bold text-uppercase" style="color: rgba(236, 253, 245, 0.78); letter-spacing: 0.05em;">Sukursál Operasionál</span>
+                                <h2 class="fw-extrabold mb-0 text-white tabular-nums" style="font-weight: 800;">{{ $totalBranches }} Sukursál</h2>
+                                <small style="color: #fef08a;"><i class="fa-solid fa-map-location-dot me-1"></i> Rede nasionál iha Timor-Leste</small>
                             </div>
                         </div>
                     </div>
@@ -75,35 +82,41 @@
             </div>
         </div>
     </div>
+    <div class="hero-wave">
+        <svg viewBox="0 0 1440 70" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width: 100%; height: 55px; display: block;">
+            <path d="M0 28C240 72 480 72 720 42C960 12 1200 12 1440 48V70H0V28Z" fill="#ffffff"/>
+        </svg>
+    </div>
 </section>
 
 <!-- About & Vision Section -->
 <section class="py-5" id="about">
     <div class="container py-4">
         <div class="text-center mb-5">
-            <span class="badge bg-emerald-light text-emerald px-3 py-2 rounded-pill fw-bold mb-2">Kona-ba KSP</span>
-            <h2 class="fw-bold section-title">Prinsípiu & Vizaun Kooperativa</h2>
+            <span class="section-eyebrow mb-2"><i class="fa-solid fa-landmark"></i> Kona-ba KSP</span>
+            <h2 class="section-title">Prinsípiu & Vizaun Kooperativa</h2>
         </div>
 
-        <div class="row g-4 align-items-center">
+        <div class="row g-4 align-items-stretch">
             <div class="col-lg-6">
-                <div class="p-4 rounded-4 bg-light h-100 border-start border-success border-4">
+                <div class="feature-card p-4 p-lg-5 h-100">
+                    <div style="position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #10b981, #047857);"></div>
                     <h4 class="fw-bold text-emerald mb-3">
                         <i class="fa-solid fa-handshake me-2"></i> {{ $about->title ?? 'Kona-ba KSP Timor-Leste' }}
                     </h4>
-                    <p class="text-muted leading-relaxed mb-3">
-                        {{ $about->body ?? 'KSP Timor-Leste harii ho vizaun atu hametin sustentabilidade ekonómiku lokál iha Timor-Leste. Ami serví membru sira iha Sede Prinsipál Dili, Sukursál Baucau, no Sukursál Ermera ho jestaun profisionál no governansa di\'ak.' }}
-                    </p>
-                    <div class="row g-3 mt-2">
+                    <div class="text-muted leading-relaxed mb-4">
+                        {!! $about->body ?? 'KSP Timor-Leste harii ho vizaun atu hametin sustentabilidade ekonómiku lokál iha Timor-Leste. Ami serví membru sira iha munisípiu 14 hotu ho jestaun profisionál no governansa di\'ak.' !!}
+                    </div>
+                    <div class="row g-3 mt-1">
                         <div class="col-6">
-                            <div class="p-2 border rounded bg-white">
-                                <b class="text-emerald d-block"><i class="fa-solid fa-check-circle me-1"></i> Moeda $ USD</b>
+                            <div class="p-3 rounded-3 bg-emerald-light border border-success-subtle h-100">
+                                <b class="text-emerald d-block mb-1"><i class="fa-solid fa-circle-check me-1"></i> Moeda $ USD</b>
                                 <small class="text-muted">Estabilidade finanseiru</small>
                             </div>
                         </div>
                         <div class="col-6">
-                            <div class="p-2 border rounded bg-white">
-                                <b class="text-emerald d-block"><i class="fa-solid fa-check-circle me-1"></i> Fahe SHU</b>
+                            <div class="p-3 rounded-3 bg-emerald-light border border-success-subtle h-100">
+                                <b class="text-emerald d-block mb-1"><i class="fa-solid fa-circle-check me-1"></i> Fahe SHU</b>
                                 <small class="text-muted">Justu ba kada membru</small>
                             </div>
                         </div>
@@ -112,13 +125,14 @@
             </div>
 
             <div class="col-lg-6">
-                <div class="p-4 rounded-4 bg-light h-100 border-start border-primary border-4">
+                <div class="feature-card p-4 p-lg-5 h-100">
+                    <div style="position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #3b82f6, #0d9488);"></div>
                     <h4 class="fw-bold text-primary mb-3">
                         <i class="fa-solid fa-compass me-2"></i> {{ $visionMission->title ?? 'Vizaun & Misaun Kooperativa' }}
                     </h4>
-                    <p class="text-muted leading-relaxed mb-0" style="white-space: pre-line;">
-                        {{ $visionMission->body ?? 'Sai Kooperativa Finanseira ne\'ebé sustentável, fiar-metin, no inovativu ba dezenvolvimentu sosio-ekonómiku povu Timor-Leste.' }}
-                    </p>
+                    <div class="text-muted leading-relaxed mb-0" style="white-space: pre-line;">
+                        {!! $visionMission->body ?? 'Sai Kooperativa Finanseira ne\'ebé sustentável, fiar-metin, no inovativu ba dezenvolvimentu sosio-ekonómiku povu Timor-Leste.' !!}
+                    </div>
                 </div>
             </div>
         </div>
@@ -126,12 +140,12 @@
 </section>
 
 <!-- Interactive Credit Simulator Section -->
-<section class="py-5 bg-light" id="simulator">
+<section class="py-5 section-soft-bg" id="simulator">
     <div class="container py-4">
         <div class="text-center mb-5">
-            <span class="badge bg-emerald-light text-emerald px-3 py-2 rounded-pill fw-bold mb-2">Kalkuladór Interativu</span>
-            <h2 class="fw-bold section-title">Simulador Kréditu & Jadwál Prestasaun</h2>
-            <p class="text-muted">Hili produtu, montante, prazu, no métodu funan atu haree kedas estimativa prestasaun fulan-fulan.</p>
+            <span class="section-eyebrow mb-2"><i class="fa-solid fa-calculator"></i> Kalkuladór Interativu</span>
+            <h2 class="section-title">{{ $simulatorContent->title ?? 'Simulador Kréditu & Jadwál Prestasaun' }}</h2>
+            <p class="text-muted">{{ $simulatorContent->excerpt ?? 'Hili produtu, montante, prazu, no métodu funan atu haree kedas estimativa prestasaun fulan-fulan.' }}</p>
         </div>
 
         <div class="row g-4">
@@ -191,6 +205,9 @@
 
                     <div class="p-3 bg-light rounded-3 text-muted small">
                         <i class="fa-solid fa-circle-info text-primary me-1"></i> Taxa Funan: <b class="text-dark" id="display-rate">1.50%</b> / fulan | Taxa Admin: <b class="text-dark" id="display-admin">1.0%</b>
+                        @if(!empty($simulatorContent?->body))
+                            <div class="mt-2 pt-2 border-top text-muted">{!! $simulatorContent->body !!}</div>
+                        @endif
                     </div>
                 </div>
             </div>
@@ -415,27 +432,39 @@
 </section>
 
 <!-- Interactive Branch Map Section -->
-<section class="py-5 bg-light" id="map">
+<section class="py-5 section-soft-bg" id="map">
     <div class="container py-4">
-        <div class="text-center mb-5">
-            <span class="badge bg-emerald-light text-emerald px-3 py-2 rounded-pill fw-bold mb-2">Rede Servisu</span>
-            <h2 class="fw-bold section-title">{{ $branchesIntro->title ?? 'Sukursál Sira & Mapa Interativu' }}</h2>
-            <p class="text-muted">{{ $branchesIntro->excerpt ?? 'Vizita ami-nia Sede Prinsipál iha Dili ka sukursál sira iha Baucau no Ermera ho kontaktu WhatsApp direta.' }}</p>
+        <div class="text-center mb-4">
+            <span class="section-eyebrow mb-2"><i class="fa-solid fa-map-location-dot"></i> Rede Servisu Nasionál</span>
+            <h2 class="section-title">{{ $branchesIntro->title ?? 'Sukursál Sira & Mapa Interativu' }}</h2>
+            <p class="text-muted">{{ $branchesIntro->excerpt ?? 'Vizita ami-nia Sede Prinsipál iha Dili ka sukursál sira iha munisípiu 14 hotu ho kontaktu WhatsApp direta.' }}</p>
         </div>
 
-        <div class="row g-4 mb-4">
+        <!-- Quick Branch Search -->
+        <div class="row justify-content-center mb-4">
+            <div class="col-md-6">
+                <div class="input-group shadow-sm rounded-pill overflow-hidden bg-white border">
+                    <span class="input-group-text bg-white border-0 ps-3 text-emerald">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </span>
+                    <input type="text" id="branch-search-input" class="form-control border-0 shadow-none" placeholder="Buka sukursál ka munisípiu (ex: Dili, Baucau, Oecusse)..." oninput="filterFrontendBranches()">
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-4" id="frontend-branches-grid" style="max-height: 430px; overflow-y: auto; padding-right: 4px;">
             @foreach($branches as $branch)
-                <div class="col-md-4">
-                    <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="col-md-6 col-lg-4 branch-card-col" data-search="{{ strtolower($branch->name . ' ' . $branch->municipality . ' ' . $branch->code) }}">
+                    <div class="card branch-card shadow-sm p-3 h-100" onclick="focusBranchOnMap('{{ $branch->code }}')">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
                             <span class="badge bg-emerald px-3 py-1 rounded-pill">{{ $branch->code }}</span>
-                            <span class="text-muted small"><i class="fa-solid fa-city me-1"></i> {{ $branch->municipality }}</span>
+                            <span class="text-muted small fw-semibold"><i class="fa-solid fa-city me-1 text-emerald"></i> {{ $branch->municipality }}</span>
                         </div>
-                        <h5 class="fw-bold text-dark mb-2">{{ $branch->name }}</h5>
-                        <p class="text-muted small mb-3">
+                        <h6 class="fw-bold text-dark mb-1">{{ $branch->name }}</h6>
+                        <p class="text-muted small mb-2" style="font-size: 0.82rem;">
                             <i class="fa-solid fa-location-dot text-danger me-1"></i> {{ $branch->address }}
                         </p>
-                        <p class="text-muted small mb-3">
+                        <p class="text-muted small mb-3" style="font-size: 0.82rem;">
                             <i class="fa-solid fa-user-tie text-primary me-1"></i> Gerente: <b>{{ $branch->manager_name ?? '-' }}</b>
                         </p>
 
@@ -443,10 +472,13 @@
                             $cleanPhone = preg_replace('/[^0-9]/', '', $branch->phone);
                             $waMessage = urlencode("Olá KSP Timor-Leste {$branch->name}, ha'u hakarak husu informasaun kona-ba poupança no kréditu.");
                         @endphp
-                        <div class="mt-auto pt-2">
-                            <a href="https://wa.me/{{ $cleanPhone }}?text={{ $waMessage }}" target="_blank" class="btn btn-success rounded-pill w-100 fw-bold">
-                                <i class="fa-brands fa-whatsapp fa-lg me-1"></i> Kontaktu WhatsApp
+                        <div class="mt-auto pt-1 d-flex gap-2">
+                            <a href="https://wa.me/{{ $cleanPhone }}?text={{ $waMessage }}" target="_blank" onclick="event.stopPropagation();" class="btn btn-success btn-sm rounded-pill flex-grow-1 fw-bold">
+                                <i class="fa-brands fa-whatsapp me-1"></i> WhatsApp
                             </a>
+                            <button type="button" class="btn btn-outline-emerald btn-sm rounded-pill px-3" title="Haree iha Mapa">
+                                <i class="fa-solid fa-location-crosshairs"></i>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -462,26 +494,31 @@
 <section class="py-5" id="news">
     <div class="container py-4">
         <div class="text-center mb-5">
-            <span class="badge bg-emerald-light text-emerald px-3 py-2 rounded-pill fw-bold mb-2">Notísia & Artiklu</span>
-            <h2 class="fw-bold section-title">Notísia & Edukasaun Kooperativa</h2>
+            <span class="section-eyebrow mb-2"><i class="fa-solid fa-newspaper"></i> Notísia & Artiklu</span>
+            <h2 class="section-title">Notísia & Edukasaun Kooperativa</h2>
             <p class="text-muted">Aprende lójika finanseiru, jestaun poupança, no akompanha dezenvolvimentu KSP Timor-Leste.</p>
         </div>
 
         <div class="row g-4">
             @forelse($news as $art)
                 <div class="col-md-6 col-lg-4">
-                    <div class="card border-0 shadow-sm rounded-4 h-100 bg-white overflow-hidden">
+                    <div class="card feature-card news-card h-100">
                         @if($art->image_path)
-                            <div style="height: 180px; overflow: hidden;">
+                            <div class="position-relative" style="height: 195px; overflow: hidden;">
                                 <img src="{{ asset('storage/' . $art->image_path) }}" alt="{{ $art->title }}" class="w-100 h-100" style="object-fit: cover;">
+                                <span class="badge bg-dark bg-opacity-75 position-absolute top-0 end-0 m-3 rounded-pill px-3 py-2">
+                                    <i class="fa-solid fa-calendar-day me-1 text-warning"></i> {{ $art->created_at->format('d M Y') }}
+                                </span>
                             </div>
                         @else
-                            <div class="bg-emerald p-4 text-white text-center">
+                            <div class="p-4 text-white text-center position-relative" style="background: linear-gradient(135deg, #064e3b, #0d9488); height: 150px; display: flex; align-items: center; justify-content: center;">
                                 <i class="fa-solid fa-newspaper fa-3x opacity-75"></i>
+                                <span class="badge bg-dark bg-opacity-50 position-absolute top-0 end-0 m-3 rounded-pill px-3 py-2">
+                                    <i class="fa-solid fa-calendar-day me-1 text-warning"></i> {{ $art->created_at->format('d M Y') }}
+                                </span>
                             </div>
                         @endif
                         <div class="card-body p-4 d-flex flex-column">
-                            <small class="text-muted mb-2"><i class="fa-solid fa-calendar-day me-1"></i> {{ $art->created_at->format('d M Y') }}</small>
                             <h5 class="fw-bold text-dark mb-2">{{ $art->title }}</h5>
                             <p class="text-muted small flex-grow-1">{{ $art->excerpt }}</p>
                             <a href="#about" class="text-emerald fw-bold text-decoration-none mt-2">
@@ -503,11 +540,13 @@
 @push('scripts')
 <script>
 // Timor-Leste Regions Cascade Data
+const baseUrl = "{{ url('/') }}";
+
 function initFrontendRegions() {
     const muniSelect = document.getElementById('reg-muni');
     if (!muniSelect) return;
 
-    fetch('/api/regions/municipalities')
+    fetch(`${baseUrl}/api/regions/municipalities`)
         .then(res => res.json())
         .then(data => {
             muniSelect.innerHTML = '<option value="">-- Hili Munisípiu --</option>';
@@ -540,7 +579,7 @@ function onMuniChange() {
 
     if (!munId) return;
 
-    fetch(`/api/regions/posts/${munId}`)
+    fetch(`${baseUrl}/api/regions/posts/${munId}`)
         .then(res => res.json())
         .then(data => {
             data.forEach(p => {
@@ -570,7 +609,7 @@ function onPostChange() {
 
     if (!postId) return;
 
-    fetch(`/api/regions/sucos/${postId}`)
+    fetch(`${baseUrl}/api/regions/sucos/${postId}`)
         .then(res => res.json())
         .then(data => {
             data.forEach(s => {
@@ -595,7 +634,7 @@ function onSucoChange() {
 
     if (!sucoId) return;
 
-    fetch(`/api/regions/aldeias/${sucoId}`)
+    fetch(`${baseUrl}/api/regions/aldeias/${sucoId}`)
         .then(res => res.json())
         .then(data => {
             if (data.length > 0) {
@@ -749,16 +788,19 @@ function runSimulation() {
 }
 
 // Leaflet.js Branch Map Initialization
+let frontendMap = null;
+const branchMarkers = {};
+
 function initLeafletMap() {
     const mapContainer = document.getElementById('branch-map');
     if (!mapContainer) return;
 
     // Center map on Timor-Leste
-    const map = L.map('branch-map').setView([-8.65, 125.80], 9);
+    frontendMap = L.map('branch-map').setView([-8.75, 125.75], 8);
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; OpenStreetMap contributors | KSP Timor-Leste'
-    }).addTo(map);
+    }).addTo(frontendMap);
 
     const branchesData = @json($branchesData);
 
@@ -778,15 +820,55 @@ function initLeafletMap() {
             </div>
         `;
 
-        const marker = L.marker([b.lat, b.lng]).addTo(map);
+        const marker = L.marker([b.lat, b.lng]).addTo(frontendMap);
         marker.bindPopup(popupContent);
+        branchMarkers[b.code] = { marker, lat: b.lat, lng: b.lng };
         if (b.isHead) {
             marker.openPopup();
         }
     });
 }
 
+function focusBranchOnMap(code) {
+    const item = branchMarkers[code];
+    if (frontendMap && item) {
+        frontendMap.flyTo([item.lat, item.lng], 12, { duration: 0.8 });
+        item.marker.openPopup();
+        document.getElementById('branch-map')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+}
+
+function filterFrontendBranches() {
+    const q = (document.getElementById('branch-search-input')?.value || '').trim().toLowerCase();
+    document.querySelectorAll('.branch-card-col').forEach(col => {
+        const hay = col.getAttribute('data-search') || '';
+        col.style.display = (!q || hay.includes(q)) ? '' : 'none';
+    });
+}
+
+function initHeroParticles() {
+    if (typeof particlesJS === 'function' && document.getElementById('hero-particles')) {
+        particlesJS('hero-particles', {
+            particles: {
+                number: { value: 55, density: { enable: true, value_area: 900 } },
+                color: { value: ['#ffffff', '#fde047', '#a7f3d0'] },
+                shape: { type: 'circle' },
+                opacity: { value: 0.4, random: true },
+                size: { value: 3, random: true },
+                line_linked: { enable: true, distance: 140, color: '#a7f3d0', opacity: 0.25, width: 1 },
+                move: { enable: true, speed: 1.5, direction: 'none', out_mode: 'out' }
+            },
+            interactivity: {
+                detect_on: 'canvas',
+                events: { onhover: { enable: false }, onclick: { enable: false }, resize: true }
+            },
+            retina_detect: true
+        });
+    }
+}
+
 document.addEventListener('DOMContentLoaded', function() {
+    initHeroParticles();
     initFrontendRegions();
     onProductChange();
     initLeafletMap();

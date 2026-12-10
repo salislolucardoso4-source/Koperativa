@@ -45,9 +45,14 @@
                     <a href="{{ route('admin.members.card', $member->id) }}" target="_blank" class="btn btn-info btn-sm mr-2 mb-2">
                         <i class="fas fa-id-card mr-1"></i> Kartaun Membru
                     </a>
-                    <a href="{{ route('admin.members.edit', $member->id) }}" class="btn btn-warning btn-sm mb-2">
+                    <a href="{{ route('admin.members.edit', $member->id) }}" class="btn btn-warning btn-sm mr-2 mb-2">
                         <i class="fas fa-edit mr-1"></i> Hadia
                     </a>
+                    @if(Auth::user() && method_exists(Auth::user(), 'hasRole') && Auth::user()->hasRole('super_admin'))
+                        <button type="button" class="btn btn-danger btn-sm mb-2" data-toggle="modal" data-target="#resetMemberPasswordModal">
+                            <i class="fas fa-key mr-1"></i> Reset Password
+                        </button>
+                    @endif
                 </div>
             </div>
             <!-- /.card-body -->
@@ -56,6 +61,14 @@
                     <li class="nav-item p-3 border-bottom d-flex justify-content-between">
                         <span class="text-muted"><i class="fas fa-building mr-1"></i> Sukursál:</span>
                         <span class="font-weight-bold">{{ $member->branch->name ?? '-' }}</span>
+                    </li>
+                    <li class="nav-item p-3 border-bottom d-flex justify-content-between">
+                        <span class="text-muted"><i class="fas fa-layer-group mr-1"></i> Naran Grupu:</span>
+                        <span class="font-weight-bold">{{ $member->group_name ?? '-' }}</span>
+                    </li>
+                    <li class="nav-item p-3 border-bottom d-flex justify-content-between">
+                        <span class="text-muted"><i class="fas fa-user-lock mr-1"></i> Username Login:</span>
+                        <span class="font-weight-bold text-primary">{{ $member->user->email ?? 'Seidauk iha login' }}</span>
                     </li>
                     <li class="nav-item p-3 border-bottom d-flex justify-content-between">
                         <span class="text-muted"><i class="fas fa-id-card mr-1"></i> {{ $member->id_card_type }}:</span>
@@ -217,4 +230,65 @@
         </div>
     </div>
 </div>
+
+@if(Auth::user() && method_exists(Auth::user(), 'hasRole') && Auth::user()->hasRole('super_admin'))
+<!-- Modal: Reset Password Individual Member (Super Admin Only) -->
+<div class="modal fade" id="resetMemberPasswordModal" tabindex="-1" role="dialog" aria-labelledby="resetMemberPasswordModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title font-weight-bold" id="resetMemberPasswordModalLabel">
+                    <i class="fas fa-key mr-2"></i> Reset Password Membru
+                </h5>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form action="{{ route('admin.members.reset_password', $member->id) }}" method="POST">
+                @csrf
+                <div class="modal-body">
+                    <p class="mb-2">
+                        Membru: <strong>{{ $member->full_name }}</strong> (<code>{{ $member->cif_number }}</code>)
+                    </p>
+                    @if($member->user)
+                        <div class="form-group">
+                            <label class="font-weight-bold"><i class="fas fa-user-lock text-info mr-1"></i> Username / Email Login</label>
+                            <div class="input-group">
+                                <input type="text" id="member-login-username" class="form-control bg-light font-weight-bold text-primary" value="{{ $member->user->email }}" readonly>
+                                <div class="input-group-append">
+                                    <button type="button" class="btn btn-outline-secondary" onclick="navigator.clipboard?.writeText(document.getElementById('member-login-username').value); this.innerHTML='<i class=\'fas fa-check text-success\'></i> Copied';">
+                                        <i class="fas fa-copy"></i> Copy
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    @else
+                        <div class="alert alert-warning small">
+                            <i class="fas fa-info-circle mr-1"></i> Membru ne'e seidauk iha konta login portal. Prenxe email no password foun atu kria konta login.
+                        </div>
+                        <div class="form-group">
+                            <label class="font-weight-bold">Email Login Membru <span class="text-danger">*</span></label>
+                            <input type="email" name="email" class="form-control" placeholder="membru@koperativa.tl" required>
+                        </div>
+                    @endif
+                    <div class="form-group">
+                        <label class="font-weight-bold">Password Foun <span class="text-danger">*</span></label>
+                        <input type="password" name="new_password" class="form-control" minlength="6" placeholder="Mínimu karákter 6" required>
+                    </div>
+                    <div class="form-group mb-0">
+                        <label class="font-weight-bold">Konfirma Password Foun <span class="text-danger">*</span></label>
+                        <input type="password" name="new_password_confirmation" class="form-control" minlength="6" placeholder="Repete password foun" required>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Kansela</button>
+                    <button type="submit" class="btn btn-danger font-weight-bold">
+                        <i class="fas fa-sync-alt mr-1"></i> Grava Password Foun
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@endif
 @endsection

@@ -34,7 +34,18 @@
                         @endforeach
                     </select>
                 </div>
-                <div class="col-md-8 mb-3">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label font-weight-bold">Naran Grupu</label>
+                    <select name="group_name" class="form-control">
+                        <option value="">-- Hili Naran Grupu --</option>
+                        @foreach($groups as $grp)
+                            <option value="{{ $grp->name }}" {{ old('group_name') === $grp->name ? 'selected' : '' }}>
+                                {{ $grp->name }} ({{ $grp->code }})
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="col-md-4 mb-3">
                     <label class="form-label font-weight-bold">Naran Kompletu (tuir BI/Eleitorál) <span class="text-danger">*</span></label>
                     <input type="text" name="full_name" class="form-control" value="{{ old('full_name') }}" placeholder="Ex: Zeferino dos Reis Tilman" required>
                 </div>
@@ -165,6 +176,7 @@
 @push('scripts')
 <script>
 document.addEventListener("DOMContentLoaded", function() {
+    const baseUrl = "{{ url('/') }}";
     const muniSelect = document.getElementById('sel-municipality');
     const postSelect = document.getElementById('sel-post');
     const sucoSelect = document.getElementById('sel-suco');
@@ -176,7 +188,7 @@ document.addEventListener("DOMContentLoaded", function() {
     const oldAldeia = "{{ old('aldeia') }}";
 
     // 1. Fetch Municipalities
-    fetch('/api/regions/municipalities')
+    fetch(`${baseUrl}/api/regions/municipalities`)
         .then(response => response.json())
         .then(data => {
             muniSelect.innerHTML = '<option value="">-- Hili Munisípiu --</option>';
@@ -212,7 +224,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
         if (!munId) return;
 
-        fetch(`/api/regions/posts/${munId}`)
+        fetch(`${baseUrl}/api/regions/posts/${munId}`)
             .then(res => res.json())
             .then(data => {
                 data.forEach(p => {
@@ -246,7 +258,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
         if (!postId) return;
 
-        fetch(`/api/regions/sucos/${postId}`)
+        fetch(`${baseUrl}/api/regions/sucos/${postId}`)
             .then(res => res.json())
             .then(data => {
                 data.forEach(s => {
@@ -277,7 +289,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
         if (!sucoId) return;
 
-        fetch(`/api/regions/aldeias/${sucoId}`)
+        fetch(`${baseUrl}/api/regions/aldeias/${sucoId}`)
             .then(res => res.json())
             .then(data => {
                 if (data.length > 0) {

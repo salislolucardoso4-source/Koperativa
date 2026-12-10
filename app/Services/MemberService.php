@@ -58,6 +58,7 @@ class MemberService
 
             $member = $this->memberRepository->create([
                 'branch_id' => $branchId,
+                'group_name' => $data['group_name'] ?? null,
                 'user_id' => $userId,
                 'cif_number' => $cifNumber,
                 'full_name' => $data['full_name'],

@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\AssetRentalController;
 use App\Http\Controllers\Admin\BranchController;
 use App\Http\Controllers\Admin\CmsContentController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\GroupController;
 use App\Http\Controllers\Admin\LoanController;
 use App\Http\Controllers\Admin\MemberController;
 use App\Http\Controllers\Admin\RegionController;
@@ -78,10 +79,13 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     Route::get('/members', [MemberController::class, 'index'])->name('members.index');
     Route::get('/members/create', [MemberController::class, 'create'])->name('members.create');
     Route::post('/members', [MemberController::class, 'store'])->name('members.store');
+    Route::post('/members/reset-all-passwords', [MemberController::class, 'resetAllPasswords'])->name('members.reset_all_passwords');
     Route::get('/members/{id}', [MemberController::class, 'show'])->name('members.show');
     Route::get('/members/{id}/edit', [MemberController::class, 'edit'])->name('members.edit');
     Route::put('/members/{id}', [MemberController::class, 'update'])->name('members.update');
     Route::post('/members/{id}/approve', [MemberController::class, 'approve'])->name('members.approve');
+    Route::post('/members/{id}/reset-password', [MemberController::class, 'resetPassword'])->name('members.reset_password');
+    Route::post('/members/{id}/photo', [MemberController::class, 'updatePhoto'])->name('members.update_photo');
     Route::get('/members/{id}/card', [MemberController::class, 'card'])->name('members.card');
 
     // Savings Management
@@ -173,12 +177,22 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     Route::put('/regions/aldeias/{id}', [RegionController::class, 'updateAldeia'])->name('regions.aldeias.update');
     Route::delete('/regions/aldeias/{id}', [RegionController::class, 'destroyAldeia'])->name('regions.aldeias.destroy');
 
-    // Branches
+    // Branches (Full CRUD)
     Route::get('/branches', [BranchController::class, 'index'])->name('branches.index');
     Route::get('/branches/create', [BranchController::class, 'create'])->name('branches.create');
     Route::post('/branches', [BranchController::class, 'store'])->name('branches.store');
+    Route::get('/branches/{id}', [BranchController::class, 'show'])->name('branches.show');
     Route::get('/branches/{id}/edit', [BranchController::class, 'edit'])->name('branches.edit');
     Route::put('/branches/{id}', [BranchController::class, 'update'])->name('branches.update');
+    Route::delete('/branches/{id}', [BranchController::class, 'destroy'])->name('branches.destroy');
+
+    // Groups (Naran Grupu) CRUD
+    Route::get('/groups', [GroupController::class, 'index'])->name('groups.index');
+    Route::get('/groups/create', [GroupController::class, 'create'])->name('groups.create');
+    Route::post('/groups', [GroupController::class, 'store'])->name('groups.store');
+    Route::get('/groups/{id}/edit', [GroupController::class, 'edit'])->name('groups.edit');
+    Route::put('/groups/{id}', [GroupController::class, 'update'])->name('groups.update');
+    Route::delete('/groups/{id}', [GroupController::class, 'destroy'])->name('groups.destroy');
 });
 
 Route::middleware('auth')->group(function () {

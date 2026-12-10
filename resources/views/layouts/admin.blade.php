@@ -38,9 +38,61 @@
             border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
             background-color: #047857 !important;
         }
+        .nav-sidebar .nav-item>.nav-link {
+            display: flex;
+            align-items: center;
+            padding: 0.56rem 0.85rem;
+            border-radius: 10px;
+            margin-bottom: 2px;
+            font-size: 0.89rem;
+            line-height: 1.3;
+            transition: background-color 0.18s ease, color 0.18s ease;
+        }
+        .nav-sidebar .nav-item>.nav-link .nav-icon {
+            width: 22px;
+            min-width: 22px;
+            margin-right: 0.65rem !important;
+            margin-left: 0 !important;
+            text-align: center;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+        .nav-sidebar .nav-item>.nav-link>p {
+            flex: 1 1 auto;
+            min-width: 0;
+            margin: 0;
+            padding-right: 1.25rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .nav-sidebar .nav-item>.nav-link .right {
+            position: absolute;
+            right: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            margin: 0 !important;
+        }
+        .nav-sidebar .nav-header {
+            padding: 0.9rem 0.85rem 0.35rem !important;
+            font-size: 0.71rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: rgba(167, 243, 208, 0.78) !important;
+            text-transform: uppercase;
+        }
+        .nav-sidebar .nav-treeview .nav-link {
+            padding-left: 1.55rem;
+            font-size: 0.85rem;
+        }
+        .nav-sidebar .nav-treeview .nav-link .nav-icon {
+            font-size: 0.65rem;
+        }
         .nav-sidebar .nav-item>.nav-link.active {
             background-color: var(--ksp-emerald-light) !important;
             color: #ffffff !important;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
         }
         .btn-emerald {
             background-color: var(--ksp-emerald);
@@ -398,6 +450,14 @@
                         </a>
                     </li>
 
+                    <!-- Groups (Naran Grupu) -->
+                    <li class="nav-item">
+                        <a href="{{ route('admin.groups.index') }}" class="nav-link {{ request()->routeIs('admin.groups.*') ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-layer-group"></i>
+                            <p>Naran Grupu</p>
+                        </a>
+                    </li>
+
                     <!-- Konteúdu Website & Frontpage CMS -->
                     <li class="nav-item">
                         <a href="{{ route('admin.cms.index') }}" class="nav-link {{ request()->routeIs('admin.cms.*') ? 'active' : '' }}">
@@ -502,7 +562,7 @@
 
     <footer class="main-footer">
         <strong>Direitu Rezervadu &copy; {{ date('Y') }} <a href="{{ route('home') }}" class="text-emerald">KSP Timor-Leste</a>.</strong>
-        Moeda Padraun: <b>USD ($)</b> | Sistema Multi-Sukursál Dili, Baucau & Ermera.
+        Moeda Padraun: <b>USD ($)</b> | Sistema Koperativa Desenhu husi: GATD
         <div class="float-right d-none d-sm-inline-block">
             <b>Versaun</b> 1.0.0
         </div>

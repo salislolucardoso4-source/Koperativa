@@ -41,6 +41,15 @@ class CmsContentSeeder extends Seeder
                 'is_published' => true,
             ],
             [
+                'section' => 'simulator',
+                'title' => 'Simulador Kréditu & Jadwál Prestasaun',
+                'slug' => 'kalkulador-interativu-simulador-kreditu',
+                'excerpt' => 'Hili produtu, montante, prazu, no métodu funan atu haree kedas estimativa prestasaun fulan-fulan.',
+                'body' => 'Estimativa prestasaun ida-ne\'e hanesan referénsia inisiál. Taxa finál no aprovasaun kréditu sei konfirma husi ofisiál kréditu KSP Timor-Leste.',
+                'image_path' => null,
+                'is_published' => true,
+            ],
+            [
                 'section' => 'branches',
                 'title' => 'Sukursál Sira & Mapa Interativu',
                 'slug' => 'sukursal-mapa-interativu',

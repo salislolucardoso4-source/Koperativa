@@ -121,19 +121,38 @@
     <a href="{{ request()->fullUrlWithQuery(['format' => 'a4']) }}" class="btn {{ $format === 'a4' ? 'btn-primary' : '' }}">
         Formatu Fatura (A4)
     </a>
-    <button class="btn" onclick="window.close()">Taka</button>
+    @php
+        $closeFallbackUrl = (auth()->check() && method_exists(auth()->user(), 'hasRole') && auth()->user()->hasRole('member'))
+            ? route('member.dashboard')
+            : route('admin.savings.index');
+    @endphp
+    <button type="button" class="btn" onclick="closeReceiptPage('{{ $closeFallbackUrl }}')">Taka</button>
 </div>
+<script>
+function closeReceiptPage(fallbackUrl) {
+    if (window.opener && !window.opener.closed) {
+        window.close();
+    } else {
+        window.location.href = fallbackUrl;
+    }
+}
+</script>
 
 @if($format === 'a4')
 <!-- A4 Invoice Style -->
 <div class="a4-receipt">
     <div class="a4-header">
-        <div>
-            <h2 style="color: #047857; margin: 0 0 5px 0;">KSP TIMOR-LESTE</h2>
-            <div style="font-size: 12px; color: #666;">Kooperativa Poupança no Kréditu Multi-Sukursál</div>
-            <div style="font-size: 12px;">{{ $transaction->branch->name ?? 'Sede Prinsipál Dili' }}</div>
-            <div style="font-size: 12px;">Enderesu: {{ $transaction->branch->address ?? 'Dili, Timor-Leste' }}</div>
-            <div style="font-size: 12px;">Telefone: {{ $transaction->branch->phone ?? '+670 77234567' }}</div>
+        <div style="display: flex; align-items: center; gap: 14px;">
+            @if(app_logo_url())
+                <img src="{{ app_logo_url() }}" alt="Logo KSP Timor-Leste" style="height: 60px; width: 60px; object-fit: contain;">
+            @endif
+            <div>
+                <h2 style="color: #047857; margin: 0 0 5px 0;">KSP TIMOR-LESTE</h2>
+                <div style="font-size: 12px; color: #666;">Kooperativa Poupança no Kréditu Multi-Sukursál</div>
+                <div style="font-size: 12px;">{{ $transaction->branch->name ?? 'Sede Prinsipál Dili' }}</div>
+                <div style="font-size: 12px;">Enderesu: {{ $transaction->branch->address ?? 'Dili, Timor-Leste' }}</div>
+                <div style="font-size: 12px;">Telefone: {{ $transaction->branch->phone ?? '+670 77234567' }}</div>
+            </div>
         </div>
         <div style="text-align: right;">
             <h3 style="margin: 0 0 5px 0; color: #333;">RESIBU TRANZASAUN</h3>
@@ -167,7 +186,7 @@
                 <th>Deskrisaun</th>
                 <th style="text-align: right;">Saldu Antes</th>
                 <th style="text-align: right;">Montante Tranzasaun</th>
-                <th style="text-align: right;">Saldu Hafoin</th>
+                <th style="text-align: right;">Saldu Ikus</th>
             </tr>
         </thead>
         <tbody>
@@ -201,6 +220,11 @@
 @else
 <!-- Thermal 80mm Receipt -->
 <div class="thermal-receipt">
+    @if(app_logo_url())
+        <div class="text-center" style="margin-bottom: 6px;">
+            <img src="{{ app_logo_url() }}" alt="Logo KSP Timor-Leste" style="height: 50px; max-width: 120px; object-fit: contain;">
+        </div>
+    @endif
     <div class="text-center font-bold" style="font-size: 14px;">KSP TIMOR-LESTE</div>
     <div class="text-center">{{ $transaction->branch->name ?? 'Sede Prinsipál' }}</div>
     <div class="text-center" style="font-size: 10px;">{{ $transaction->branch->address ?? 'Timor-Leste' }}</div>
@@ -255,7 +279,7 @@
         <span>${{ number_format((float)$transaction->balance_before, 2) }}</span>
     </div>
     <div class="row-item font-bold">
-        <span>Saldu Hafoin:</span>
+        <span>Saldu Ikus:</span>
         <span>${{ number_format((float)$transaction->balance_after, 2) }}</span>
     </div>
 

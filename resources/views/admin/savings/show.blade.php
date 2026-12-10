@@ -92,7 +92,7 @@
                                 <th>Kódigu Trx</th>
                                 <th>Tipu</th>
                                 <th class="text-right">Montante</th>
-                                <th class="text-right">Saldu Hafoin</th>
+                                <th class="text-right">Saldu Ikus</th>
                                 <th>Resibu</th>
                             </tr>
                         </thead>

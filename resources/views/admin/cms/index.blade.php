@@ -42,6 +42,9 @@
             <a href="{{ route('admin.cms.index', ['section' => 'vision_mission']) }}" class="btn btn-sm {{ $activeSection === 'vision_mission' ? 'btn-warning' : 'btn-outline-warning' }}">
                 Vizaun & Misaun ({{ $counts['vision_mission'] }})
             </a>
+            <a href="{{ route('admin.cms.index', ['section' => 'simulator']) }}" class="btn btn-sm {{ $activeSection === 'simulator' ? 'btn-dark' : 'btn-outline-dark' }}">
+                Kalkuladór Interativu ({{ $counts['simulator'] }})
+            </a>
             <a href="{{ route('admin.cms.index', ['section' => 'branches']) }}" class="btn btn-sm {{ $activeSection === 'branches' ? 'btn-success' : 'btn-outline-success' }}">
                 Sukursál Intro ({{ $counts['branches'] }})
             </a>
@@ -80,6 +83,7 @@
                                         'hero' => 'badge-primary',
                                         'about' => 'badge-info',
                                         'vision_mission' => 'badge-warning',
+                                        'simulator' => 'badge-dark',
                                         'branches' => 'badge-success',
                                         'news' => 'badge-secondary',
                                         default => 'badge-dark',
@@ -88,6 +92,7 @@
                                         'hero' => 'Hero / Banner',
                                         'about' => 'Kona-ba Ami',
                                         'vision_mission' => 'Vizaun & Misaun',
+                                        'simulator' => 'Kalkuladór Interativu',
                                         'branches' => 'Seksaun Sukursál',
                                         'news' => 'Notísia',
                                         default => ucfirst($item->section),

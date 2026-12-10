@@ -25,6 +25,7 @@ class User extends Authenticatable
         'name',
         'email',
         'phone',
+        'photo_path',
         'password',
         'is_active',
     ];
@@ -61,5 +62,11 @@ class User extends Authenticatable
     public function member(): HasOne
     {
         return $this->hasOne(Member::class);
+    }
+
+    public function getProfilePhotoUrlAttribute(): ?string
+    {
+        $path = $this->photo_path ?: $this->member?->photo_path;
+        return $path ? asset('storage/' . $path) : null;
     }
 }

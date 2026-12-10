@@ -6,7 +6,7 @@
 <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
     <div>
         <h3 class="fw-bold text-dark mb-1">Istóriku & Estatutu Kréditu</h3>
-        <p class="text-muted mb-0">Monitoriza proposta, saldu restante, no jadwál selu prestasaun.</p>
+        <p class="text-muted mb-0">Monitoriza proposta, saldu restante, no Orariu selu prestasaun.</p>
     </div>
     <a href="{{ route('member.apply_loan') }}" class="btn btn-emerald rounded-pill px-4 shadow-sm">
         <i class="fa-solid fa-plus-circle me-1"></i> Husu Kréditu Foun
@@ -50,7 +50,7 @@
                             </td>
                             <td class="text-center pe-4">
                                 <a href="{{ route('member.loan_schedule', $loan->id) }}" class="btn btn-sm btn-outline-primary rounded-pill px-3">
-                                    <i class="fa-solid fa-calendar-days me-1"></i> Jadwál Prestasaun
+                                    <i class="fa-solid fa-calendar-days me-1"></i> Orariu Prestasaun
                                 </a>
                             </td>
                         </tr>

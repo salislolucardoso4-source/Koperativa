@@ -30,6 +30,7 @@ class CmsContentController extends Controller
             'hero' => CmsContent::where('section', 'hero')->count(),
             'about' => CmsContent::where('section', 'about')->count(),
             'vision_mission' => CmsContent::where('section', 'vision_mission')->count(),
+            'simulator' => CmsContent::where('section', 'simulator')->count(),
             'branches' => CmsContent::where('section', 'branches')->count(),
             'news' => CmsContent::where('section', 'news')->count(),
         ];

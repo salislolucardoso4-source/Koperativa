@@ -29,9 +29,24 @@
                             <input type="text" class="form-control" value="{{ $branch->code }}" disabled>
                             <small class="text-muted">Kódigu la bele muda.</small>
                         </div>
-                        <div class="col-md-8 mb-3">
+                        <div class="col-md-4 mb-3">
                             <label class="font-weight-bold">Naran Sukursál <span class="text-danger">*</span></label>
                             <input type="text" name="name" class="form-control" value="{{ old('name', $branch->name) }}" required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="font-weight-bold">Naran Grupu</label>
+                            <select name="group_name" class="form-control">
+                                <option value="">-- Hili Naran Grupu --</option>
+                                @php $selectedGroup = old('group_name', $branch->group_name); @endphp
+                                @foreach($groups as $grp)
+                                    <option value="{{ $grp->name }}" {{ $selectedGroup === $grp->name ? 'selected' : '' }}>
+                                        {{ $grp->name }} ({{ $grp->code }})
+                                    </option>
+                                @endforeach
+                                @if($selectedGroup && !$groups->contains('name', $selectedGroup))
+                                    <option value="{{ $selectedGroup }}" selected>{{ $selectedGroup }}</option>
+                                @endif
+                            </select>
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="font-weight-bold">Telefone (+670) <span class="text-danger">*</span></label>
