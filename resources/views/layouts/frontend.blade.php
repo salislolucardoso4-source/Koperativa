@@ -315,7 +315,7 @@
             @endif
             <div>
                 <span class="fw-extrabold tracking-tight text-emerald h5 mb-0 d-block" style="font-weight: 800;">{{ \App\Models\AppSetting::get('coop_name', 'KSP TIMOR-LESTE') }}</span>
-                <small class="text-muted" style="font-size: 11px;">Poupança & Kréditu Multi-Sukursál</small>
+                <small class="text-muted" style="font-size: 11px;">Poupança & Kréditu Multi-Sektroral</small>
             </div>
         </a>
         <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#frontendNav">
