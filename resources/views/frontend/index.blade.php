@@ -642,6 +642,126 @@
         </div>
     </div>
 </section>
+
+<!-- Client Care / Atendimentu Kliente Section -->
+<section class="py-5 section-soft-bg" id="client-care">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <span class="section-eyebrow mb-2"><i class="fa-solid fa-headset"></i> Atendimentu Kliente</span>
+            <h2 class="section-title">Client Care &amp; Suporte WhatsApp</h2>
+            <p class="text-muted">Kontaktu direta ami-nia ekipa liuhusi WhatsApp ka haruka mensajen/reklamasaun ba servisu lalais no transparente.</p>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+            <!-- Left: Active WhatsApp Channels -->
+            <div class="col-lg-6">
+                <div class="d-flex flex-column gap-3 h-100">
+                    @forelse($clientCares as $cc)
+                        <div class="feature-card p-4">
+                            <div style="position: absolute; top: 0; left: 0; right: 0; height: 4px; background: {{ $cc->is_primary ? 'linear-gradient(90deg, #22c55e, #047857)' : 'linear-gradient(90deg, #10b981, #0d9488)' }};"></div>
+                            <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap">
+                                <div>
+                                    <div class="d-flex align-items-center gap-2 mb-1 flex-wrap">
+                                        <span class="badge {{ $cc->is_primary ? 'bg-success' : 'bg-emerald-light text-emerald' }} rounded-pill px-3 py-1">
+                                            {{ $cc->department ?? 'Client Care' }}
+                                        </span>
+                                        @if($cc->is_primary)
+                                            <span class="badge bg-warning text-dark rounded-pill px-2 py-1"><i class="fa-solid fa-star me-1"></i>Utama</span>
+                                        @endif
+                                    </div>
+                                    <h5 class="fw-bold text-dark mb-1">{{ $cc->name }}</h5>
+                                    <div class="small text-muted mb-1">
+                                        <i class="fa-brands fa-whatsapp text-success me-1"></i> <b>{{ $cc->whatsapp_number }}</b>
+                                        @if($cc->branch)
+                                            <span class="ms-2"><i class="fa-solid fa-building me-1"></i>{{ $cc->branch->name }}</span>
+                                        @endif
+                                    </div>
+                                    @if($cc->email)
+                                        <div class="small text-muted mb-1">
+                                            <i class="fa-solid fa-envelope text-emerald me-1"></i> {{ $cc->email }}
+                                        </div>
+                                    @endif
+                                    @if($cc->operating_hours)
+                                        <div class="small text-muted">
+                                            <i class="fa-solid fa-clock text-primary me-1"></i> {{ $cc->operating_hours }}
+                                        </div>
+                                    @endif
+                                </div>
+                                <a href="{{ $cc->whatsapp_url }}" target="_blank" rel="noopener" class="btn btn-success rounded-pill px-4 fw-bold shadow-sm align-self-center">
+                                    <i class="fa-brands fa-whatsapp fa-lg me-1"></i> Chat WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    @empty
+                        <div class="feature-card p-4 text-center text-muted">
+                            <i class="fa-solid fa-headset fa-2x mb-2 text-emerald"></i>
+                            <p class="mb-0">Kontaktu Atendimentu Kliente seidauk disponivel.</p>
+                        </div>
+                    @endforelse
+                </div>
+            </div>
+
+            <!-- Right: Client Care Message / Complaint Form -->
+            <div class="col-lg-6">
+                <div class="feature-card p-4 p-lg-5 h-100">
+                    <div style="position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #0d9488, #2563eb);"></div>
+                    <h5 class="fw-bold text-dark mb-1">
+                        <i class="fa-solid fa-paper-plane text-emerald me-2"></i> Haruka Mensajen ba Client Care
+                    </h5>
+                    <p class="text-muted small mb-3">Iha pergunta, sujestaun, ka reklamasaun? Prenxe formuláriu ida-ne'e no ami-nia ekipa sei kontaktu fali ita-boot.</p>
+
+                    @if(session('client_care_success'))
+                        <div class="alert alert-success rounded-3 small">
+                            <i class="fa-solid fa-circle-check me-1"></i> {{ session('client_care_success') }}
+                        </div>
+                    @endif
+
+                    <form action="{{ route('frontend.client_care.store') }}" method="POST">
+                        @csrf
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Naran Kompletu <span class="text-danger">*</span></label>
+                                <input type="text" name="full_name" class="form-control" value="{{ old('full_name') }}" placeholder="Ita-boot nia naran" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Telefone / WhatsApp <span class="text-danger">*</span></label>
+                                <input type="text" name="phone" class="form-control" value="{{ old('phone') }}" placeholder="+670 77xxxxxx" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Email (Opsionál)</label>
+                                <input type="email" name="email" class="form-control" value="{{ old('email') }}" placeholder="email@ezemplu.tl">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Servisu / Departamentu</label>
+                                <select name="client_care_id" class="form-select">
+                                    <option value="">-- Atendimentu Jerál --</option>
+                                    @foreach($clientCares as $cc)
+                                        <option value="{{ $cc->id }}" {{ (string) old('client_care_id') === (string) $cc->id ? 'selected' : '' }}>
+                                            {{ $cc->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-bold">Asuntu <span class="text-danger">*</span></label>
+                                <input type="text" name="subject" class="form-control" value="{{ old('subject') }}" placeholder="Ex: Pergunta kona-ba kréditu / reklamasaun konta" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-bold">Mensajen <span class="text-danger">*</span></label>
+                                <textarea name="message" class="form-control" rows="3" placeholder="Hakerek detallu pergunta ka reklamasaun..." required>{{ old('message') }}</textarea>
+                            </div>
+                            <div class="col-12 text-end">
+                                <button type="submit" class="btn btn-emerald rounded-pill px-4 fw-bold shadow-sm">
+                                    <i class="fa-solid fa-paper-plane me-1"></i> Haruka Mensajen
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 @endsection
 
 @push('scripts')

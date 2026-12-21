@@ -1,5 +1,5 @@
 <!-- PWA Service Worker & Install Prompt -->
-<div id="pwa-install-banner" style="display:none; position:fixed; bottom:18px; right:18px; z-index:9999; background:#064e3b; color:#ffffff; border:1px solid rgba(167,243,208,0.4); border-radius:14px; padding:12px 14px; box-shadow:0 14px 32px rgba(0,0,0,0.28); max-width:310px; font-family:inherit;">
+<div id="pwa-install-banner" style="display:none; position:fixed; bottom:86px; right:18px; z-index:9999; background:#064e3b; color:#ffffff; border:1px solid rgba(167,243,208,0.4); border-radius:14px; padding:12px 14px; box-shadow:0 14px 32px rgba(0,0,0,0.28); max-width:310px; font-family:inherit;">
     <div style="display:flex; align-items:center; gap:10px;">
         <img src="{{ asset('icons/icon-192x192.png') }}" alt="KSP-TL" style="width:40px; height:40px; border-radius:10px; background:#fff; padding:2px; flex-shrink:0;">
         <div style="flex:1; min-width:0;">

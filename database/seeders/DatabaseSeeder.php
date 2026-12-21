@@ -24,6 +24,7 @@ class DatabaseSeeder extends Seeder
             CmsContentSeeder::class,
             MemberAndTransactionSeeder::class,
             CdaSeeder::class,
+            ClientCareSeeder::class,
         ]);
     }
 }

@@ -476,6 +476,29 @@
                         </a>
                     </li>
 
+                    <!-- Client Care / Atendimentu Kliente -->
+                    @php
+                        $newCareCount = 0;
+                        try {
+                            if (\Illuminate\Support\Facades\Schema::hasTable('client_care_messages')) {
+                                $newCareCount = \App\Models\ClientCareMessage::where('status', 'new')->count();
+                            }
+                        } catch (\Throwable $e) {
+                            $newCareCount = 0;
+                        }
+                    @endphp
+                    <li class="nav-item">
+                        <a href="{{ route('admin.client_cares.index') }}" class="nav-link {{ request()->routeIs('admin.client_cares.*') ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-headset"></i>
+                            <p>
+                                Atendimentu Kliente
+                                @if($newCareCount > 0)
+                                    <span class="right badge badge-danger">{{ $newCareCount }}</span>
+                                @endif
+                            </p>
+                        </a>
+                    </li>
+
                     <!-- Administrative Regions (Munisípiu, Postu, Suku, Aldeia) -->
                     <li class="nav-item">
                         <a href="{{ route('admin.regions.index') }}" class="nav-link {{ request()->routeIs('admin.regions.*') ? 'active' : '' }}">

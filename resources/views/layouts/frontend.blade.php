@@ -333,6 +333,7 @@
                 <li class="nav-item"><a class="nav-link" href="#simulator">Simulador</a></li>
                 <li class="nav-item"><a class="nav-link" href="#register">Rejistu Online</a></li>
                 <li class="nav-item"><a class="nav-link" href="#map">Sukursál & Mapa</a></li>
+                <li class="nav-item"><a class="nav-link" href="#client-care">Client Care</a></li>
                 <li class="nav-item"><a class="nav-link" href="#news">Notísia</a></li>
             </ul>
 
@@ -399,16 +400,44 @@
                 </ul>
             </div>
 
+            @php
+                $footerClientCares = collect();
+                $primaryClientCare = null;
+                try {
+                    if (\Illuminate\Support\Facades\Schema::hasTable('client_cares')) {
+                        $footerClientCares = \App\Models\ClientCare::where('is_active', true)
+                            ->orderByDesc('is_primary')
+                            ->orderBy('sort_order')
+                            ->orderBy('id')
+                            ->get();
+                        $primaryClientCare = $footerClientCares->firstWhere('is_primary', true) ?? $footerClientCares->first();
+                    }
+                } catch (\Throwable $e) {
+                    $footerClientCares = collect();
+                }
+            @endphp
+
             <div class="col-lg-4">
-                <h6 class="fw-bold text-uppercase mb-3" style="letter-spacing: 0.05em; color: #a7f3d0;">Kontaktu & Informasaun</h6>
+                <h6 class="fw-bold text-uppercase mb-3" style="letter-spacing: 0.05em; color: #a7f3d0;">Kontaktu &amp; Client Care</h6>
                 <p class="text-white-50 small mb-2">
-                    <i class="fa-solid fa-envelope text-success me-2"></i> info@koperativa.tl
+                    <i class="fa-solid fa-envelope text-success me-2"></i>
+                    <a href="mailto:{{ $primaryClientCare?->email ?? \App\Models\AppSetting::get('coop_email', 'info@koperativa.tl') }}" class="text-white-50 text-decoration-none">
+                        {{ $primaryClientCare?->email ?? \App\Models\AppSetting::get('coop_email', 'info@koperativa.tl') }}
+                    </a>
                 </p>
                 <p class="text-white-50 small mb-2">
-                    <i class="fa-brands fa-whatsapp text-success me-2"></i> +670 77234567 (Atendimentu Kliente)
+                    @if($primaryClientCare)
+                        <a href="{{ $primaryClientCare->whatsapp_url }}" target="_blank" rel="noopener" class="text-white text-decoration-none fw-semibold">
+                            <i class="fa-brands fa-whatsapp text-success me-2 fa-lg"></i> {{ $primaryClientCare->whatsapp_number }} ({{ $primaryClientCare->name }})
+                        </a>
+                    @else
+                        <a href="https://wa.me/67077234567" target="_blank" rel="noopener" class="text-white text-decoration-none fw-semibold">
+                            <i class="fa-brands fa-whatsapp text-success me-2 fa-lg"></i> +670 77234567 (Atendimentu Kliente)
+                        </a>
+                    @endif
                 </p>
                 <p class="text-white-50 small mb-0">
-                    <i class="fa-solid fa-clock text-success me-2"></i> Segunda - Sexta: 08:00 - 17:00 OTL
+                    <i class="fa-solid fa-clock text-success me-2"></i> {{ $primaryClientCare?->operating_hours ?? 'Segunda - Sexta: 08:00 - 17:00 OTL' }}
                 </p>
             </div>
         </div>
@@ -434,6 +463,54 @@
 <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
 
 @stack('scripts')
+@if(isset($footerClientCares) && $footerClientCares->isNotEmpty())
+<!-- Floating Client Care / WhatsApp Widget -->
+<div id="client-care-widget" style="position: fixed; bottom: 20px; right: 20px; z-index: 9998;">
+    <div id="client-care-panel" style="display: none; width: 320px; max-width: calc(100vw - 32px); background: #ffffff; border-radius: 18px; box-shadow: 0 20px 50px rgba(2, 44, 34, 0.28); border: 1px solid rgba(4, 120, 87, 0.16); overflow: hidden; margin-bottom: 12px;">
+        <div style="background: linear-gradient(135deg, #064e3b, #047857); color: #fff; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center;">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+                <div>
+                    <div style="font-weight: 800; font-size: 14px; line-height: 1.2;">Client Care KSP-TL</div>
+                    <div style="font-size: 11px; color: #d1fae5;">Atendimentu Kliente WhatsApp</div>
+                </div>
+            </div>
+            <button type="button" onclick="toggleClientCarePanel()" aria-label="Taka" style="background: transparent; border: none; color: #fff; font-size: 20px; line-height: 1; cursor: pointer;">&times;</button>
+        </div>
+        <div style="padding: 12px; max-height: 300px; overflow-y: auto;">
+            @foreach($footerClientCares as $cc)
+                <a href="{{ $cc->whatsapp_url }}" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 12px; text-decoration: none; color: #0f172a; border: 1px solid #e2e8f0; margin-bottom: 8px; transition: background 0.15s;" onmouseover="this.style.background='#ecfdf5'" onmouseout="this.style.background='#ffffff'">
+                    <div style="width: 36px; height: 36px; border-radius: 50%; background: #22c55e; color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <i class="fa-brands fa-whatsapp fa-lg"></i>
+                    </div>
+                    <div style="min-width: 0; flex: 1;">
+                        <div style="font-weight: 700; font-size: 13px; line-height: 1.2;">{{ $cc->name }}</div>
+                        <div style="font-size: 11px; color: #64748b;">{{ $cc->whatsapp_number }}</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right" style="color: #94a3b8; font-size: 11px;"></i>
+                </a>
+            @endforeach
+            <a href="{{ route('home') }}#client-care" onclick="toggleClientCarePanel()" style="display: block; text-align: center; font-size: 12px; font-weight: 700; color: #047857; padding: 6px; text-decoration: none;">
+                <i class="fa-solid fa-paper-plane me-1"></i> Haruka Mensajen / Reklamasaun
+            </a>
+        </div>
+    </div>
+
+    <button type="button" onclick="toggleClientCarePanel()" class="btn rounded-pill shadow-lg d-flex align-items-center gap-2 ms-auto" style="background: linear-gradient(135deg, #22c55e, #047857); color: #ffffff; font-weight: 800; padding: 12px 18px; border: 2px solid #ffffff;">
+        <i class="fa-brands fa-whatsapp fa-lg"></i>
+        <span>Client Care</span>
+    </button>
+</div>
+<script>
+function toggleClientCarePanel() {
+    const p = document.getElementById('client-care-panel');
+    if (!p) return;
+    p.style.display = (p.style.display === 'none' || !p.style.display) ? 'block' : 'none';
+}
+</script>
+@endif
 @include('partials.pwa-scripts')
 </body>
 </html>

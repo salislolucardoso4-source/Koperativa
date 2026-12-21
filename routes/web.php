@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\AccountingController;
 use App\Http\Controllers\Admin\AssetRentalController;
 use App\Http\Controllers\Admin\BranchController;
 use App\Http\Controllers\Admin\CdaController;
+use App\Http\Controllers\Admin\ClientCareController;
 use App\Http\Controllers\Admin\CmsContentController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\GroupController;
@@ -29,6 +30,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [FrontendController::class, 'index'])->name('home');
 Route::post('/api/simulate-loan', [FrontendController::class, 'simulateLoan'])->name('loan.simulate');
 Route::post('/register-member', [FrontendController::class, 'registerMember'])->name('frontend.register_member');
+Route::post('/client-care/message', [FrontendController::class, 'storeClientCareMessage'])->name('frontend.client_care.store');
 Route::get('/verify/member/{token}', [FrontendController::class, 'verifyMember'])->name('member.verify');
 
 // Regional Cascading APIs
@@ -211,6 +213,17 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     Route::post('/cdas/{id}/officers', [CdaController::class, 'storeOfficer'])->name('cdas.officers.store');
     Route::put('/cdas/{id}/officers/{officerId}', [CdaController::class, 'updateOfficer'])->name('cdas.officers.update');
     Route::delete('/cdas/{id}/officers/{officerId}', [CdaController::class, 'destroyOfficer'])->name('cdas.officers.destroy');
+
+    // Client Care / Atendimentu Kliente (WhatsApp Links & Messages) CRUD
+    Route::get('/client-cares', [ClientCareController::class, 'index'])->name('client_cares.index');
+    Route::get('/client-cares/create', [ClientCareController::class, 'create'])->name('client_cares.create');
+    Route::post('/client-cares', [ClientCareController::class, 'store'])->name('client_cares.store');
+    Route::get('/client-cares/{id}/edit', [ClientCareController::class, 'edit'])->name('client_cares.edit');
+    Route::put('/client-cares/{id}', [ClientCareController::class, 'update'])->name('client_cares.update');
+    Route::delete('/client-cares/{id}', [ClientCareController::class, 'destroy'])->name('client_cares.destroy');
+    Route::post('/client-cares/{id}/toggle', [ClientCareController::class, 'toggleActive'])->name('client_cares.toggle');
+    Route::put('/client-care-messages/{messageId}', [ClientCareController::class, 'updateMessageStatus'])->name('client_cares.messages.update');
+    Route::delete('/client-care-messages/{messageId}', [ClientCareController::class, 'destroyMessage'])->name('client_cares.messages.destroy');
 });
 
 Route::middleware('auth')->group(function () {

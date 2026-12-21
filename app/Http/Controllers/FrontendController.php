@@ -8,6 +8,8 @@ use App\Enums\MemberStatus;
 use App\Http\Requests\StoreMemberRequest;
 use App\Models\Branch;
 use App\Models\Cda;
+use App\Models\ClientCare;
+use App\Models\ClientCareMessage;
 use App\Models\CmsContent;
 use App\Models\Group;
 use App\Models\LoanProduct;
@@ -56,6 +58,12 @@ class FrontendController extends Controller
 
         $loanProducts = LoanProduct::all();
         $branches = Branch::where('is_active', true)->get();
+        $clientCares = ClientCare::with('branch')
+            ->where('is_active', true)
+            ->orderByDesc('is_primary')
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
 
         $branchesData = $branches->map(function ($b) {
             return [
@@ -92,8 +100,27 @@ class FrontendController extends Controller
             'news',
             'loanProducts',
             'branches',
-            'branchesData'
+            'branchesData',
+            'clientCares'
         ));
+    }
+
+    public function storeClientCareMessage(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'client_care_id' => 'nullable|exists:client_cares,id',
+            'full_name' => 'required|string|max:150',
+            'phone' => 'required|string|max:40',
+            'email' => 'nullable|email|max:150',
+            'subject' => 'required|string|max:200',
+            'message' => 'required|string|max:2000',
+        ]);
+
+        $validated['status'] = 'new';
+        ClientCareMessage::create($validated);
+
+        return redirect()->to(route('home') . '#client-care')
+            ->with('client_care_success', 'Obrigadu! Ita-boot nia mensajen / reklamasaun haruka ona ba ekipa Atendimentu Kliente. Ami sei kontaktu ita lalais.');
     }
 
     public function simulateLoan(Request $request): JsonResponse
