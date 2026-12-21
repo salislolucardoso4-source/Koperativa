@@ -648,7 +648,7 @@
     <div class="container py-4">
         <div class="text-center mb-5">
             <span class="section-eyebrow mb-2"><i class="fa-solid fa-headset"></i> Atendimentu Kliente</span>
-            <h2 class="section-title">Client Care &amp; Suporte WhatsApp</h2>
+            <h2 class="section-title">Kliente Care &amp; Suporta Whatsapp</h2>
             <p class="text-muted">Kontaktu direta ami-nia ekipa liuhusi WhatsApp ka haruka mensajen/reklamasaun ba servisu lalais no transparente.</p>
         </div>
 
