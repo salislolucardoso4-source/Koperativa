@@ -458,6 +458,14 @@
                         </a>
                     </li>
 
+                    <!-- CDA & Re-investimentu Grupu -->
+                    <li class="nav-item">
+                        <a href="{{ route('admin.cdas.index') }}" class="nav-link {{ request()->routeIs('admin.cdas.*') ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-seedling"></i>
+                            <p>CDA & Re-investimentu</p>
+                        </a>
+                    </li>
+
                     <!-- Konteúdu Website & Frontpage CMS -->
                     <li class="nav-item">
                         <a href="{{ route('admin.cms.index') }}" class="nav-link {{ request()->routeIs('admin.cms.*') ? 'active' : '' }}">

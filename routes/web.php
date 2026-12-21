@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Http\Controllers\Admin\AccountingController;
 use App\Http\Controllers\Admin\AssetRentalController;
 use App\Http\Controllers\Admin\BranchController;
+use App\Http\Controllers\Admin\CdaController;
 use App\Http\Controllers\Admin\CmsContentController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\GroupController;
@@ -193,6 +194,23 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     Route::get('/groups/{id}/edit', [GroupController::class, 'edit'])->name('groups.edit');
     Route::put('/groups/{id}', [GroupController::class, 'update'])->name('groups.update');
     Route::delete('/groups/{id}', [GroupController::class, 'destroy'])->name('groups.destroy');
+
+    // CDA & Re-investimentu Grupu CRUD
+    Route::get('/cdas', [CdaController::class, 'index'])->name('cdas.index');
+    Route::get('/cdas/create', [CdaController::class, 'create'])->name('cdas.create');
+    Route::post('/cdas', [CdaController::class, 'store'])->name('cdas.store');
+    Route::get('/cdas/{id}', [CdaController::class, 'show'])->name('cdas.show');
+    Route::get('/cdas/{id}/edit', [CdaController::class, 'edit'])->name('cdas.edit');
+    Route::put('/cdas/{id}', [CdaController::class, 'update'])->name('cdas.update');
+    Route::delete('/cdas/{id}', [CdaController::class, 'destroy'])->name('cdas.destroy');
+
+    Route::post('/cdas/{id}/groups', [CdaController::class, 'storeGroup'])->name('cdas.groups.store');
+    Route::put('/cdas/{id}/groups/{groupId}', [CdaController::class, 'updateGroup'])->name('cdas.groups.update');
+    Route::delete('/cdas/{id}/groups/{groupId}', [CdaController::class, 'destroyGroup'])->name('cdas.groups.destroy');
+
+    Route::post('/cdas/{id}/officers', [CdaController::class, 'storeOfficer'])->name('cdas.officers.store');
+    Route::put('/cdas/{id}/officers/{officerId}', [CdaController::class, 'updateOfficer'])->name('cdas.officers.update');
+    Route::delete('/cdas/{id}/officers/{officerId}', [CdaController::class, 'destroyOfficer'])->name('cdas.officers.destroy');
 });
 
 Route::middleware('auth')->group(function () {

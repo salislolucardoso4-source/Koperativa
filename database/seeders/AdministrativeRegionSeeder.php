@@ -125,6 +125,7 @@ class AdministrativeRegionSeeder extends Seeder
                     'Atabae' => [
                         'Aidabaleten' => ['Aidabaleten', 'Biashau'],
                         'Atabae' => ['Atabae Vila', 'Ritiu'],
+                        'Rairobo' => ['Faturase', 'Rairobo'],
                     ],
                 ],
             ],
@@ -144,6 +145,10 @@ class AdministrativeRegionSeeder extends Seeder
                     'Tutuala' => [
                         'Tutuala' => ['Tutuala Vila', 'Valu'],
                         'Mehara' => ['Mehara', 'Jaco'],
+                    ],
+                    'Luro' => [
+                        'Luro' => ['Luro Vila', 'Wai-Lia'],
+                        'Barikafa' => ['Sarelari', 'Usuvassu', 'Barikafa Vila'],
                     ],
                 ],
             ],

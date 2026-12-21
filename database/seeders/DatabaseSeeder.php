@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
             LoanProductSeeder::class,
             CmsContentSeeder::class,
             MemberAndTransactionSeeder::class,
+            CdaSeeder::class,
         ]);
     }
 }
