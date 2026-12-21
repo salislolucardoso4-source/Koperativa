@@ -37,7 +37,7 @@
             <div class="col-lg-5">
                 <!-- Real-Time Stats Cards -->
                 <div class="d-flex flex-column gap-3">
-                    <!-- Stat 1: Total Active Members -->
+                    <!-- Stat 1: Total Active Members (KSP + CDA Groups) -->
                     <div class="stat-card">
                         <div class="d-flex align-items-center gap-3">
                             <div class="stat-icon-circle" style="background: linear-gradient(135deg, #34d399, #059669);">
@@ -45,13 +45,13 @@
                             </div>
                             <div>
                                 <span class="small fw-bold text-uppercase" style="color: rgba(236, 253, 245, 0.78); letter-spacing: 0.05em;">Membru Ativu Rejistadu</span>
-                                <h2 class="fw-extrabold mb-0 text-white tabular-nums" style="font-weight: 800;">{{ number_format($totalMembers) }}+</h2>
-                                <small style="color: #fef08a;"><i class="fa-solid fa-circle-check me-1"></i> Dadus real-time husi base de dadus</small>
+                                <h2 class="fw-extrabold mb-0 text-white tabular-nums" style="font-weight: 800;">{{ number_format($totalMembers + $totalCdaMembers) }}+</h2>
+                                <small style="color: #fef08a;"><i class="fa-solid fa-circle-check me-1"></i> {{ number_format($totalMembers) }} KSP • {{ number_format($totalCdaMembers) }} Membru CDA ({{ $totalGroups }} Grupu)</small>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Stat 2: Total Savings Portfolio -->
+                    <!-- Stat 2: Total Savings Portfolio & CDA Fund -->
                     <div class="stat-card">
                         <div class="d-flex align-items-center gap-3">
                             <div class="stat-icon-circle" style="background: linear-gradient(135deg, #fcd34d, #f59e0b);">
@@ -60,12 +60,12 @@
                             <div>
                                 <span class="small fw-bold text-uppercase" style="color: rgba(236, 253, 245, 0.78); letter-spacing: 0.05em;">Total Poupança Membru ($ USD)</span>
                                 <h2 class="fw-extrabold mb-0 text-white tabular-nums" style="font-weight: 800;">${{ number_format((float)$totalSavings, 2) }}</h2>
-                                <small style="color: #fef08a;"><i class="fa-solid fa-vault me-1"></i> Protejidu & jera funan atrativu</small>
+                                <small style="color: #fef08a;"><i class="fa-solid fa-vault me-1"></i> Fundu CDA: ${{ number_format($totalCdaFundReceived, 2) }} • Re-investe: ${{ number_format($totalCdaReinvestActual, 2) }}</small>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Stat 3: Operational Branches -->
+                    <!-- Stat 3: Operational Branches & CDAs -->
                     <div class="stat-card">
                         <div class="d-flex align-items-center gap-3">
                             <div class="stat-icon-circle" style="background: linear-gradient(135deg, #38bdf8, #0284c7);">
@@ -74,7 +74,7 @@
                             <div>
                                 <span class="small fw-bold text-uppercase" style="color: rgba(236, 253, 245, 0.78); letter-spacing: 0.05em;">Sukursál Operasionál</span>
                                 <h2 class="fw-extrabold mb-0 text-white tabular-nums" style="font-weight: 800;">{{ $totalBranches }} Sukursál</h2>
-                                <small style="color: #fef08a;"><i class="fa-solid fa-map-location-dot me-1"></i> Rede nasionál iha Timor-Leste</small>
+                                <small style="color: #fef08a;"><i class="fa-solid fa-map-location-dot me-1"></i> {{ $totalCdas }} CDA Ativu • {{ $totalGroups }} Grupu Produsaun</small>
                             </div>
                         </div>
                     </div>
@@ -138,6 +138,113 @@
         </div>
     </div>
 </section>
+
+<!-- Live CDA & Production Groups Section (Synced from Admin Panel) -->
+@if($cdas->isNotEmpty())
+<section class="py-5 bg-white" id="cda">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <span class="section-eyebrow mb-2"><i class="fa-solid fa-seedling"></i> Dadus Reál Painel Admin</span>
+            <h2 class="section-title">Rede CDA &amp; Grupu Produsaun</h2>
+            <p class="text-muted">Rezumu real-time husi programa CDA no grupu produsaun sira iha munisípiu Bobonaro no Lautém.</p>
+        </div>
+
+        <!-- Global CDA KPI Strip -->
+        <div class="row g-3 mb-4 text-center">
+            <div class="col-6 col-lg-3">
+                <div class="feature-card p-3 h-100">
+                    <small class="text-muted fw-bold text-uppercase d-block">Total CDA &amp; Grupu</small>
+                    <h3 class="fw-bold text-emerald mb-0 tabular-nums">{{ $totalCdas }} CDA</h3>
+                    <small class="text-muted">{{ $totalGroups }} Grupu • {{ number_format($totalCdaMembers) }} Membru</small>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="feature-card p-3 h-100">
+                    <small class="text-muted fw-bold text-uppercase d-block">Total Osan Simu</small>
+                    <h3 class="fw-bold text-dark mb-0 tabular-nums">${{ number_format($totalCdaFundReceived, 2) }}</h3>
+                    <small class="text-muted">Finansiamentu ba grupu &amp; CDA</small>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="feature-card p-3 h-100">
+                    <small class="text-muted fw-bold text-uppercase d-block">Total Retornu</small>
+                    <h3 class="fw-bold text-primary mb-0 tabular-nums">${{ number_format($totalCdaReturn, 2) }}</h3>
+                    <small class="text-muted">Husi atividade produsaun</small>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="feature-card p-3 h-100">
+                    <small class="text-muted fw-bold text-uppercase d-block">Re-investe Atual</small>
+                    <h3 class="fw-bold text-success mb-0 tabular-nums">${{ number_format($totalCdaReinvestActual, 2) }}</h3>
+                    @php
+                        $overallPct = $totalCdaReinvestTarget > 0 ? round(($totalCdaReinvestActual / $totalCdaReinvestTarget) * 100, 1) : 0;
+                    @endphp
+                    <small class="text-emerald fw-semibold">{{ $overallPct }}% husi target (${{ number_format($totalCdaReinvestTarget, 2) }})</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Per-CDA Cards -->
+        <div class="row g-4">
+            @foreach($cdas as $cda)
+                @php
+                    $cMembers = $cda->groups->sum(fn ($g) => $g->total_members) + $cda->core_members_total;
+                    $cTarget = $cda->total_reinvest_target;
+                    $cActual = $cda->total_reinvest_actual;
+                    $cPct = $cTarget > 0 ? min(100, round(($cActual / $cTarget) * 100, 1)) : 0;
+                @endphp
+                <div class="col-md-6">
+                    <div class="feature-card p-4 h-100">
+                        <div style="position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #10b981, #0d9488);"></div>
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div>
+                                <span class="badge bg-emerald rounded-pill px-3 py-1 mb-1">{{ $cda->code }}</span>
+                                <h5 class="fw-bold text-dark mb-0">{{ $cda->name }}</h5>
+                                <small class="text-muted">
+                                    <i class="fa-solid fa-location-dot text-danger me-1"></i>
+                                    Suco {{ $cda->suco }}, PA {{ $cda->administrative_post }}, {{ $cda->municipality }} ({{ $cda->year }})
+                                </small>
+                            </div>
+                            <span class="badge {{ $cda->net_balance_difference >= -0.009 ? 'bg-success' : 'bg-warning text-dark' }} rounded-pill px-3 py-2">
+                                {{ $cda->net_balance_difference >= -0.009 ? 'Lunas 100%' : $cPct . '%' }}
+                            </span>
+                        </div>
+
+                        <div class="row g-2 text-center my-3">
+                            <div class="col-4">
+                                <div class="p-2 rounded-3 bg-light">
+                                    <small class="text-muted d-block">Grupu</small>
+                                    <strong class="text-dark tabular-nums">{{ $cda->groups->count() }}</strong>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="p-2 rounded-3 bg-light">
+                                    <small class="text-muted d-block">Membru</small>
+                                    <strong class="text-dark tabular-nums">{{ $cMembers }}</strong>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="p-2 rounded-3 bg-light">
+                                    <small class="text-muted d-block">Osan Simu</small>
+                                    <strong class="text-emerald tabular-nums">${{ number_format($cda->total_fund_received, 0) }}</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span class="text-muted">Retornu: <b class="text-dark tabular-nums">${{ number_format($cda->total_return_amount, 2) }}</b></span>
+                            <span class="text-muted">Re-investe: <b class="text-success tabular-nums">${{ number_format($cActual, 2) }}</b> / ${{ number_format($cTarget, 2) }}</span>
+                        </div>
+                        <div class="progress" style="height: 8px; border-radius: 999px; background-color: #e2e8f0;">
+                            <div class="progress-bar" role="progressbar" style="width: {{ $cPct }}%; background: linear-gradient(90deg, #10b981, #047857); border-radius: 999px;" aria-valuenow="{{ $cPct }}" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
 
 <!-- Interactive Credit Simulator Section -->
 <section class="py-5 section-soft-bg" id="simulator">

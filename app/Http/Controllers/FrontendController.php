@@ -7,7 +7,9 @@ namespace App\Http\Controllers;
 use App\Enums\MemberStatus;
 use App\Http\Requests\StoreMemberRequest;
 use App\Models\Branch;
+use App\Models\Cda;
 use App\Models\CmsContent;
+use App\Models\Group;
 use App\Models\LoanProduct;
 use App\Models\Member;
 use App\Models\MemberSaving;
@@ -32,6 +34,18 @@ class FrontendController extends Controller
         $totalMembers = Member::where('status', MemberStatus::ACTIVE->value)->count();
         $totalBranches = Branch::where('is_active', true)->count();
         $totalSavings = MemberSaving::where('status', 'active')->sum('balance');
+
+        // Live CDA & production group statistics from admin panel
+        $cdas = Cda::with(['groups', 'branch'])->where('is_active', true)->orderBy('id')->get();
+        $totalCdas = $cdas->count();
+        $totalGroups = Group::count();
+        $totalCdaGroupMembers = $cdas->sum(fn ($c) => $c->groups->sum(fn ($g) => $g->total_members));
+        $totalCdaCoreMembers = $cdas->sum(fn ($c) => $c->core_members_total);
+        $totalCdaMembers = $totalCdaGroupMembers + $totalCdaCoreMembers;
+        $totalCdaFundReceived = round((float) $cdas->sum(fn ($c) => $c->total_fund_received), 2);
+        $totalCdaReturn = round((float) $cdas->sum(fn ($c) => $c->total_return_amount), 2);
+        $totalCdaReinvestTarget = round((float) $cdas->sum(fn ($c) => $c->total_reinvest_target), 2);
+        $totalCdaReinvestActual = round((float) $cdas->sum(fn ($c) => $c->total_reinvest_actual), 2);
 
         $hero = CmsContent::where('section', 'hero')->where('is_published', true)->first();
         $about = CmsContent::where('section', 'about')->where('is_published', true)->first();
@@ -60,6 +74,16 @@ class FrontendController extends Controller
             'totalMembers',
             'totalBranches',
             'totalSavings',
+            'cdas',
+            'totalCdas',
+            'totalGroups',
+            'totalCdaGroupMembers',
+            'totalCdaCoreMembers',
+            'totalCdaMembers',
+            'totalCdaFundReceived',
+            'totalCdaReturn',
+            'totalCdaReinvestTarget',
+            'totalCdaReinvestActual',
             'hero',
             'about',
             'visionMission',

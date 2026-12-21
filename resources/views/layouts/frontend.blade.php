@@ -96,9 +96,10 @@
         .navbar-frontend .nav-link {
             color: #334155;
             font-weight: 600;
-            font-size: 0.92rem;
-            padding: 0.45rem 0.9rem !important;
+            font-size: 0.9rem;
+            padding: 0.45rem 0.72rem !important;
             border-radius: 999px;
+            white-space: nowrap;
             transition: all 0.2s ease;
         }
         .navbar-frontend .nav-link:hover {
@@ -326,6 +327,7 @@
             <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
                 <li class="nav-item"><a class="nav-link" href="#hero">Inísiu</a></li>
                 <li class="nav-item"><a class="nav-link" href="#about">Kona-ba Ami</a></li>
+                <li class="nav-item"><a class="nav-link" href="#cda">CDA &amp; Grupu</a></li>
                 <li class="nav-item"><a class="nav-link" href="#simulator">Simulador</a></li>
                 <li class="nav-item"><a class="nav-link" href="#register">Rejistu Online</a></li>
                 <li class="nav-item"><a class="nav-link" href="#map">Sukursál & Mapa</a></li>
